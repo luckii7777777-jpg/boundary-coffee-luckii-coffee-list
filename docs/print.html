@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR 인쇄 시트 | THE BOUNDARY</title>
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+@page{size:A4;margin:12mm}
+body{font-family:'Pretendard',sans-serif;color:#2E221B;margin:0;padding:12mm;background:#fff;word-break:keep-all}
+h2{font-size:14px;color:#6B5A4E;margin:0 0 6mm;font-weight:700}
+.counter{width:90mm;border:1.5px solid #2E221B;border-radius:6mm;padding:8mm;text-align:center;margin-bottom:12mm;page-break-inside:avoid}
+.counter .b{font-weight:900;letter-spacing:.2em;font-size:13px}
+.counter img{width:60mm;height:60mm;display:block;margin:4mm auto}
+.counter h1{font-size:20px;margin:0}
+.counter p{font-size:11px;color:#6B5A4E;margin:2mm 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5mm}
+.lbl{display:flex;gap:3mm;align-items:center;border:1px dashed #C9B8A6;border-radius:3mm;padding:3mm;page-break-inside:avoid}
+.lbl img{width:28mm;height:28mm;flex:none}
+.lbl b{display:block;font-size:11px;color:#A86B4C}
+.lbl span{display:block;font-size:13px;font-weight:800;line-height:1.3}
+.lbl small{display:block;font-size:9px;color:#6B5A4E;margin-top:1mm}
+.tip{font-size:11px;color:#6B5A4E;margin-top:10mm}
+@media print{.tip{display:none}body{padding:0}}
+</style></head><body>
+<h2>매장 카운터 · 메뉴판용 (고정 QR — 원두가 바뀌어도 다시 인쇄하지 않아도 됩니다)</h2>
+<div class="counter"><div class="b">THE BOUNDARY</div><img src="qr/home.svg" alt=""><h1>지금 내리는 원두</h1><p>카메라로 찍으면 산지와 향미 이야기를 볼 수 있어요</p></div>
+<h2>원두 봉투 라벨용 (원두마다 하나)</h2>
+<div class="grid"><div class="lbl"><img src="qr/la-pradera-castillo-honey.svg" alt=""><div><b>콜롬비아</b><span>핀카 라 프라데라 카스티요 허니</span><small>찍으면 원두 이야기가 열려요</small></div></div></div>
+<p class="tip">브라우저 인쇄(⌘P / Ctrl+P)로 출력하세요. QR은 가로 2cm 이상으로 인쇄해야 잘 찍힙니다.</p>
+</body></html>

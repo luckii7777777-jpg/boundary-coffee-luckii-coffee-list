@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""더바운더리 원두 소개 사이트 생성기.
+
+beans/*.json  → docs/index.html            (지금 내리는 원두 목록 · 매장 고정 QR이 가리키는 곳)
+              → docs/beans/<slug>/index.html (원두 상세 · 봉투 라벨 QR이 가리키는 곳)
+              → docs/qr/*.png, *.svg        (QR 이미지)
+              → docs/print.html             (카운터 카드 + 봉투 라벨 인쇄 시트)
+
+사용법:  python3 build.py
+필요:    pip install "qrcode[pil]"
+"""
+import json, math, re, shutil, sys
+from html import escape
+from pathlib import Path
+
+import qrcode
+import qrcode.image.svg
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "docs"
+SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+BASE = SITE["base_url"].rstrip("/") + "/"
+
+def e(s):
+    return escape(str(s if s is not None else ""), quote=True)
+
+# ---------- 노트 색 ----------
+NOTE_COLORS = {
+    "복숭아": "#E9785A", "살구": "#EBA13E", "꿀": "#D9962B", "만다린": "#E37B23", "오렌지": "#E8862A",
+    "아몬드": "#8E553A", "헤이즐넛": "#8A5A3B", "초콜릿": "#5A3626", "다크초콜릿": "#3E2419", "카카오": "#4B2C20",
+    "캐러멜": "#B9732F", "카라멜": "#B9732F", "흑설탕": "#7A4A2A", "바닐라": "#E2C28A", "딸기": "#D9404E",
+    "베리": "#9C2F55", "블루베리": "#4D4A8C", "라즈베리": "#C63558", "체리": "#A82434", "포도": "#6B3A6E",
+    "자두": "#7C3550", "레몬": "#E5C534", "라임": "#9DBA3A", "자몽": "#E8705A", "사과": "#C9463D",
+    "청사과": "#8DB84A", "배": "#C8B45A", "파인애플": "#E6B93A", "망고": "#F0A32E", "열대과일": "#F09A2E",
+    "자스민": "#E8DFC0", "꽃": "#D99AB8", "라벤더": "#9A86C2", "홍차": "#9A4B2A", "와인": "#7A2235",
+    "시나몬": "#A0522D", "향신료": "#A0522D", "견과류": "#9A6A44", "땅콩": "#B88A57",
+}
+FALLBACK = ["#E07A55", "#D9962B", "#8E553A", "#B9732F", "#9C2F55", "#5A7D4E"]
+
+def note_color(n, i=0):
+    for k, c in NOTE_COLORS.items():
+        if k in n:
+            return c
+    return FALLBACK[i % len(FALLBACK)]
+
+def mix(hex_c, t):  # t: 0=원색, 1=흰색
+    h = hex_c.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    f = lambda x: round(x + (255 - x) * t)
+    return f"#{f(r):02X}{f(g):02X}{f(b):02X}"
+
+def dot(n, i, size=""):
+    c = note_color(n, i)
+    return f'<div class="dot{size}" style="background:radial-gradient(circle at 35% 35%,{mix(c,.35)},{c})"></div>'
+
+# ---------- 점수 ----------
+SCORE_KEYS = [("fragrance", "Fragrance", "분쇄커피 향기", "분쇄향"), ("aroma", "Aroma", "물 부은 후 향기", "물 부은 향"),
+              ("flavor", "Flavor", "풍미", "풍미"), ("aftertaste", "Aftertaste", "후미", "후미"),
+              ("acidity", "Acidity", "산미", "산미"), ("sweetness", "Sweetness", "단맛", "단맛"),
+              ("mouthfeel", "Mouthfeel", "마우스필", "마우스필"), ("overall", "Overall", "총평", "총평")]
+INTENSITY_KEYS = [("fragrance", "Fragrance · 분쇄커피 향기"), ("aroma", "Aroma · 물 부은 후 향기"), ("flavor", "Flavor · 커피의 향미")]
+
+def radar(scores, scale):
+    keys = [k for k in SCORE_KEYS if k[0] in scores]
+    n, cx, R = len(keys), 170, 120
+    def pt(i, v):
+        a = 2 * math.pi * i / n
+        return f"{cx + R * v / scale * math.sin(a):.1f},{cx - R * v / scale * math.cos(a):.1f}"
+    rings = "".join(f'<polygon points="{" ".join(pt(i, scale * f) for i in range(n))}"/>' for f in (1 / 3, 2 / 3, 1))
+    spokes = "".join(f'<line x1="{cx}" y1="{cx}" x2="{pt(i, scale).split(",")[0]}" y2="{pt(i, scale).split(",")[1]}"/>' for i in range(n))
+    data = " ".join(pt(i, scores[k[0]]) for i, k in enumerate(keys))
+    dots = "".join(f'<circle cx="{pt(i, scores[k[0]]).split(",")[0]}" cy="{pt(i, scores[k[0]]).split(",")[1]}" r="4"/>' for i, k in enumerate(keys))
+    labels = ""
+    for i, k in enumerate(keys):
+        a = 2 * math.pi * i / n
+        x, y = cx + (R + 30) * math.sin(a), cx - (R + 30) * math.cos(a) + 5
+        labels += f'<text x="{x:.0f}" y="{y:.0f}">{e(k[3])}</text>'
+    return (f'<svg viewBox="-24 0 388 340" width="100%" xmlns="http://www.w3.org/2000/svg">'
+            f'<g fill="none" stroke="#E9DED1">{rings}{spokes}</g>'
+            f'<polygon points="{data}" fill="rgba(238,154,118,.35)" stroke="#E07A55" stroke-width="2.5" stroke-linejoin="round"/>'
+            f'<g fill="#E07A55">{dots}</g><g class="rl">{labels}</g></svg>')
+
+def bars(scores, scale):
+    out = ""
+    for k, en, ko, _ in SCORE_KEYS:
+        if k not in scores:
+            continue
+        v = scores[k]
+        cells = "".join(f'<i class="{"on" if j < v else ""}"></i>' for j in range(scale))
+        out += (f'<div class="bar{" overall" if k == "overall" else ""}"><div class="lab"><span>{en}<small>{ko}</small></span><b>{e(v)}</b></div>'
+                f'<div class="track" style="grid-template-columns:repeat({scale},1fr)">{cells}</div></div>')
+    return out
+
+# ---------- 로스팅 ----------
+STAGES = [("Light", "라이트 단계"), ("Cinnamon", "브라운 단계"), ("New England", "1차팝 시작"), ("American", "1차팝 절정"),
+          ("City", "1차팝 완료"), ("City+", "휴지기"), ("2nd Crack", "2차팝 시작"), ("Full City", "2차팝 절정"),
+          ("Vienna", "2차팝 완료"), ("French", "휴지기")]
+AGTRON = [((100, 91), "#B98A6C"), ((90, 81), "#A47A4E"), ((80, 76), "#8B6A52"), ((75, 71), "#7E5A43"), ((70, 66), "#735443"),
+          ((65, 61), "#62513F"), ((60, 56), "#523C2C"), ((55, 51), "#3A2A23"), ((50, 45), "#1C211D")]
+
+def roast_line(level):
+    names = [s[0].lower() for s in STAGES]
+    idx = names.index(level.lower()) if level and level.lower() in names else 3
+    start = max(0, min(idx - 2, len(STAGES) - 5))
+    out = ""
+    for i in range(start, start + 5):
+        out += f'<div class="stage{" on" if i == idx else ""}"><div class="pt"></div><div class="s1">{STAGES[i][0]}</div><div class="s2">{STAGES[i][1]}</div></div>'
+    return out
+
+def agtron_row(agt):
+    nums = [int(x) for x in re.findall(r"\d+", str(agt))]
+    mid = sum(nums) / len(nums) if nums else None
+    out = ""
+    for (hi, lo), c in AGTRON:
+        on = mid is not None and lo <= mid <= hi
+        out += f'<div class="{"on" if on else ""}"><i style="background:{c}"></i>{hi}-{lo}</div>'
+    return out
+
+def headline(s):
+    s = e(s).replace("\n", "<br>")
+    return re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
+
+# ---------- 공통 틀 ----------
+def page(title, desc, css_path, body):
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="{css_path}" rel="stylesheet">
+</head>
+<body>
+<div class="page">
+{body}
+<footer><div class="brand">{e(SITE['brand_en'])}</div><p>{e(SITE['brand_ko'])} · {e(SITE['tagline'])}</p></footer>
+</div>
+</body>
+</html>
+"""
+
+def bean_url(b):
+    return f"{BASE}beans/{b['slug']}/"
+
+# ---------- 상세 페이지 ----------
+def bean_page(b):
+    notes = b.get("notes", [])
+    c1 = note_color(notes[0], 0) if notes else "#EE9A76"
+    c2 = note_color(notes[1], 1) if len(notes) > 1 else "#D9962B"
+    hero_bg = f"linear-gradient(160deg,{mix(c1,.72)} 0%,{mix(c2,.55)} 55%,{mix(c2,.2)} 100%)"
+    scale = int(b.get("score_scale", 9))
+    scores = b.get("scores", {})
+    inten = b.get("intensity", {})
+
+    def cell(k, ko, en=""):
+        if not ko:
+            return ""
+        return f'<div class="cell"><div class="k">{k}</div><div class="v">{e(ko)}{f"<small>{e(en)}</small>" if en else ""}</div></div>'
+
+    spec = "".join([
+        cell("원산지", b.get("country_ko"), b.get("country_en")), cell("생산지역", b.get("region_ko"), b.get("region_en")),
+        cell("농장", b.get("farm_ko"), b.get("farm_en")), cell("농장주", b.get("producer_ko"), b.get("producer_en")),
+        cell("협동조합", b.get("coop_ko"), b.get("coop_en")), cell("품종", b.get("variety_ko"), b.get("variety_en")),
+        cell("가공방식", b.get("process_ko"), b.get("process_en")), cell("재배고도", b.get("elevation")),
+        cell("수확시기", b.get("harvest"), b.get("harvest_note")), cell("산지포장", b.get("packing"), b.get("packing_note")),
+    ])
+
+    past = '<div class="pastbar">현재 판매가 끝난 원두입니다. 지금 내리는 원두는 목록에서 확인해 주세요.</div>' if b.get("status") == "past" else ""
+
+    sec_scores = ""
+    if scores:
+        sec_scores = f"""<section>
+  <div class="eyebrow">Cupping Score</div><h2>커피 품질 평가</h2>
+  <div class="scores-wrap"><div class="radar">{radar(scores, scale)}</div><div class="bars">{bars(scores, scale)}</div></div>
+  <p class="caption">* {scale}점 척도 기준 평가입니다.</p>
+</section>"""
+
+    sec_int = ""
+    if inten or b.get("descriptors"):
+        meters = "".join(
+            f'<div class="meter"><div class="lab"><span>{lab}</span><b>{e(inten[k])} / 15</b></div>'
+            f'<div class="rail"><div class="fill" style="width:{float(inten[k]) / 15 * 100:.1f}%"></div></div>'
+            f'<div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span></div></div>'
+            for k, lab in INTENSITY_KEYS if k in inten)
+        tags = "".join(f'<span class="tag{" main" if d.get("main") else ""}">{e(d["label"])}</span>' for d in b.get("descriptors", []))
+        sec_int = f"""<section class="intensity">
+  <div class="eyebrow">Descriptive Assessment</div><h2>향미 강도</h2>
+  {meters}
+  {f'<p class="sub">향기 특성</p><div class="tags">{tags}</div>' if tags else ''}
+</section>"""
+
+    sec_roast = ""
+    if b.get("roast_level") or b.get("agtron"):
+        stats = ""
+        if b.get("agtron"):
+            stats += f'<div class="stat"><div class="k">아그트론 수치</div><div class="v">{e(b["agtron"]).replace("-", " – ")} <small>Agtron</small></div></div>'
+        if b.get("density"):
+            stats += f'<div class="stat"><div class="k">생두 용적 밀도</div><div class="v">{e(b["density"])} <small>g/ml</small></div></div>'
+        sec_roast = f"""<section>
+  <div class="eyebrow">Roasting Point</div><h2>로스팅 배출 포인트</h2>
+  {f'<p class="body">{e(b["roast_note"])}</p>' if b.get("roast_note") else ''}
+  <div class="roast-line">{roast_line(b.get("roast_level", ""))}</div>
+  {f'<div class="agtron">{agtron_row(b["agtron"])}</div><p class="caption center">로스팅 단계 (Agtron 수치)</p>' if b.get("agtron") else ''}
+  <div class="stats">{stats}</div>
+</section>"""
+
+    blocks = ""
+    rs = b.get("region_story")
+    if rs:
+        crops = "".join(f'<div><b>{e(c["when"])}</b><span>{e(c["label"])}</span></div>' for c in rs.get("crops", []))
+        blocks += (f'<div class="block"><div class="eyebrow">Region</div><h2>{e(rs["title"])}</h2>'
+                   + "".join(f'<p class="body">{e(p)}</p>' for p in rs.get("body", []))
+                   + (f'<div class="harvest">{crops}</div>' if crops else "")
+                   + (f'<p class="body small">{e(rs["crops_note"])}</p>' if rs.get("crops_note") else "") + "</div>")
+    fs = b.get("farm_story")
+    if fs:
+        blocks += (f'<div class="block"><div class="eyebrow">Farm</div><h2>{e(fs["title"])}</h2>'
+                   + "".join(f'<p class="body">{e(p)}</p>' for p in fs.get("body", [])) + "</div>")
+    sec_story = f'<section class="story">{blocks}</section>' if blocks else ""
+
+    origin = " · ".join(x for x in [b.get("country_en", "").upper(), (b.get("region_en", "").split(",")[0]).upper()] if x)
+    note_html = "".join(f'<div class="note">{dot(n, i)}<span>{e(n)}</span></div>' for i, n in enumerate(notes))
+
+    body = f"""<nav class="top"><a href="../../">← 지금 내리는 원두</a><span>{e(SITE['brand_en'])}</span></nav>
+{past}
+<header class="hero" style="background:{hero_bg}">
+  {f'<div class="no">No. {e(b["no"])}</div>' if b.get("no") else ''}
+  <div class="origin">{e(origin)}</div>
+  <h1>{e(b["name_ko"])}</h1>
+  <div class="en">{e(b.get("name_en", "")).upper()}</div>
+  <div class="notes">{note_html}</div>
+</header>
+<section class="summary">
+  <div class="eyebrow">Flavor Summary</div>
+  {f'<p class="quote">{headline(b["headline"])}</p>' if b.get("headline") else ''}
+  {f'<p class="body">{e(b["summary"])}</p>' if b.get("summary") else ''}
+</section>
+<section class="spec"><div class="eyebrow">Coffee Profile</div><h2>커피 생산 정보</h2><div class="grid">{spec}</div></section>
+{sec_scores}
+{sec_int}
+{sec_roast}
+{sec_story}"""
+    title = f"{b.get('country_ko', '')} {b['name_ko']} | {SITE['brand_en']}"
+    desc = f"{', '.join(notes)} · {b.get('process_ko', '')} · {SITE['brand_ko']}"
+    return page(title, desc, "../../assets/style.css", body)
+
+# ---------- 목록 페이지 ----------
+def card(b, i):
+    notes = b.get("notes", [])
+    c1 = note_color(notes[0], 0) if notes else "#EE9A76"
+    chips = "".join(f'<span class="chip"><i style="background:{note_color(n, j)}"></i>{e(n)}</span>' for j, n in enumerate(notes))
+    meta = " · ".join(x for x in [b.get("process_ko"), b.get("variety_ko"), b.get("roast_level")] if x)
+    return (f'<a class="card" href="beans/{e(b["slug"])}/">'
+            f'<div class="ctop" style="background:linear-gradient(135deg,{mix(c1,.7)},{mix(c1,.35)})">'
+            f'<span class="corigin">{e(b.get("country_ko", ""))} · {e(b.get("region_ko", ""))}</span></div>'
+            f'<div class="cbody"><h3>{e(b["name_ko"])}</h3><p class="cmeta">{e(meta)}</p><div class="chips">{chips}</div>'
+            f'<span class="more">자세히 보기 →</span></div></a>')
+
+def index_page(beans):
+    now = [b for b in beans if b.get("status") != "past"]
+    past = [b for b in beans if b.get("status") == "past"]
+    cards = "".join(card(b, i) for i, b in enumerate(now)) or '<p class="body">지금 준비 중인 원두가 곧 올라옵니다.</p>'
+    past_html = ""
+    if past:
+        items = "".join(f'<li><a href="beans/{e(b["slug"])}/">{e(b.get("country_ko", ""))} {e(b["name_ko"])}</a></li>' for b in past)
+        past_html = f'<section class="pastlist"><details><summary>지난 원두 보기 ({len(past)})</summary><ul>{items}</ul></details></section>'
+    body = f"""<header class="ihero">
+  <div class="brandmark">{e(SITE['brand_en'])}</div>
+  <h1>지금 내리는 원두</h1>
+  <p>원두를 눌러 산지와 향미, 로스팅 정보를 확인해 보세요.</p>
+</header>
+<section class="cards">{cards}</section>
+{past_html}"""
+    return page(f"지금 내리는 원두 | {SITE['brand_en']}", f"{SITE['brand_ko']}에서 지금 내리는 원두와 향미 정보", "assets/style.css", body)
+
+# ---------- QR ----------
+def make_qr(url, name):
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=24, border=4)
+    qr.add_data(url)
+    qr.make(fit=True)
+    qr.make_image(fill_color="#2E221B", back_color="white").save(OUT / "qr" / f"{name}.png")
+    svg = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, border=4,
+                      error_correction=qrcode.constants.ERROR_CORRECT_M)
+    svg.save(str(OUT / "qr" / f"{name}.svg"))
+
+def print_page(beans):
+    now = [b for b in beans if b.get("status") != "past"]
+    labels = "".join(
+        f'<div class="lbl"><img src="qr/{e(b["slug"])}.svg" alt=""><div><b>{e(b.get("country_ko", ""))}</b>'
+        f'<span>{e(b["name_ko"])}</span><small>찍으면 원두 이야기가 열려요</small></div></div>' for b in now)
+    return f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR 인쇄 시트 | {e(SITE['brand_en'])}</title>
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+@page{{size:A4;margin:12mm}}
+body{{font-family:'Pretendard',sans-serif;color:#2E221B;margin:0;padding:12mm;background:#fff;word-break:keep-all}}
+h2{{font-size:14px;color:#6B5A4E;margin:0 0 6mm;font-weight:700}}
+.counter{{width:90mm;border:1.5px solid #2E221B;border-radius:6mm;padding:8mm;text-align:center;margin-bottom:12mm;page-break-inside:avoid}}
+.counter .b{{font-weight:900;letter-spacing:.2em;font-size:13px}}
+.counter img{{width:60mm;height:60mm;display:block;margin:4mm auto}}
+.counter h1{{font-size:20px;margin:0}}
+.counter p{{font-size:11px;color:#6B5A4E;margin:2mm 0 0}}
+.grid{{display:grid;grid-template-columns:repeat(2,1fr);gap:5mm}}
+.lbl{{display:flex;gap:3mm;align-items:center;border:1px dashed #C9B8A6;border-radius:3mm;padding:3mm;page-break-inside:avoid}}
+.lbl img{{width:28mm;height:28mm;flex:none}}
+.lbl b{{display:block;font-size:11px;color:#A86B4C}}
+.lbl span{{display:block;font-size:13px;font-weight:800;line-height:1.3}}
+.lbl small{{display:block;font-size:9px;color:#6B5A4E;margin-top:1mm}}
+.tip{{font-size:11px;color:#6B5A4E;margin-top:10mm}}
+@media print{{.tip{{display:none}}body{{padding:0}}}}
+</style></head><body>
+<h2>매장 카운터 · 메뉴판용 (고정 QR — 원두가 바뀌어도 다시 인쇄하지 않아도 됩니다)</h2>
+<div class="counter"><div class="b">{e(SITE['brand_en'])}</div><img src="qr/home.svg" alt=""><h1>지금 내리는 원두</h1><p>카메라로 찍으면 산지와 향미 이야기를 볼 수 있어요</p></div>
+<h2>원두 봉투 라벨용 (원두마다 하나)</h2>
+<div class="grid">{labels}</div>
+<p class="tip">브라우저 인쇄(⌘P / Ctrl+P)로 출력하세요. QR은 가로 2cm 이상으로 인쇄해야 잘 찍힙니다.</p>
+</body></html>
+"""
+
+# ---------- 실행 ----------
+def main():
+    beans = []
+    for p in sorted((ROOT / "beans").glob("*.json")):
+        b = json.loads(p.read_text(encoding="utf-8"))
+        if b.get("slug") != p.stem:
+            sys.exit(f"오류: {p.name}의 slug가 파일 이름과 다릅니다 ({b.get('slug')})")
+        for k in ("slug", "name_ko"):
+            if not b.get(k):
+                sys.exit(f"오류: {p.name}에 {k}가 없습니다")
+        beans.append(b)
+    beans.sort(key=lambda b: b.get("added", ""), reverse=True)
+
+    if OUT.exists():
+        for child in OUT.iterdir():
+            if child.name in ("CNAME",):
+                continue
+            shutil.rmtree(child) if child.is_dir() else child.unlink()
+    (OUT / "assets").mkdir(parents=True, exist_ok=True)
+    (OUT / "qr").mkdir(exist_ok=True)
+    shutil.copy(ROOT / "assets" / "style.css", OUT / "assets" / "style.css")
+    (OUT / ".nojekyll").write_text("")
+
+    (OUT / "index.html").write_text(index_page(beans), encoding="utf-8")
+    make_qr(BASE, "home")
+    for b in beans:
+        d = OUT / "beans" / b["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(bean_page(b), encoding="utf-8")
+        make_qr(bean_url(b), b["slug"])
+    (OUT / "print.html").write_text(print_page(beans), encoding="utf-8")
+
+    print(f"완료: 원두 {len(beans)}개 (판매 중 {sum(b.get('status') != 'past' for b in beans)}개)")
+    print(f"  목록 QR  → {BASE}")
+    for b in beans:
+        print(f"  {b['slug']:<34} → {bean_url(b)}")
+
+if __name__ == "__main__":
+    main()
