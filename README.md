@@ -4,8 +4,8 @@
 
 흐름: **① 원두 고르기**(산지 나라가 색칠된 세계지도 + 원두 카드) → **② 산지**(확대 지도, 농장 정보, 생산과정) → **③ 향미**(노트, 향미 강도, 평가 점수, 로스팅)
 
-- 매장 카운터·메뉴판 QR → `https://yohanle1985-ship-it.github.io/boundary-coffee/` (지금 내리는 원두 목록, 주소 고정)
-- 원두 봉투 라벨 QR → `https://yohanle1985-ship-it.github.io/boundary-coffee/beans/<slug>/` (원두별 상세)
+- 매장 카운터·메뉴판 QR → `https://luckii7777777-jpg.github.io/boundary-coffee-luckii-coffee-list/` (지금 내리는 원두 목록, 주소 고정)
+- 원두 봉투 라벨 QR → `https://luckii7777777-jpg.github.io/boundary-coffee-luckii-coffee-list/beans/<slug>/` (원두별 상세)
 
 ## 구조
 
