@@ -308,7 +308,10 @@ def bean_page(b):
     tags = "".join(f'<span class="tag{" main" if d.get("main") else ""}">{e(d["label"])}</span>' for d in b.get("descriptors", []))
     inten_html = ""
     if meters or tags:
-        inten_html = (f'<div class="sub-h">향미 강도</div>{meters}' + (f'<p class="sub">향기 특성</p><div class="tags">{tags}</div>' if tags else ""))
+        if meters:
+            inten_html = f'<div class="sub-h">향미 강도</div>{meters}' + (f'<p class="sub">향기 특성</p><div class="tags">{tags}</div>' if tags else "")
+        else:
+            inten_html = f'<div class="sub-h">맛의 특징</div><div class="tags">{tags}</div>'
     roast_html = ""
     if b.get("roast_level") or b.get("agtron"):
         stats = ""

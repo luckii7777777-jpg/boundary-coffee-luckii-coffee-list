@@ -97,6 +97,24 @@ ICONS.update({
               '<rect x="22" y="9" width="18" height="6" rx="2" fill="#8A5A32"/><ellipse cx="24" cy="44" rx="2.5" ry="5" fill="#fff" opacity=".3"/>',
 })
 
+ICONS.update({
+    "블랙베리": '<path d="M32 14c4 0 6-3 10-4-1 4-4 6-5 8z" fill="#5E9A4A"/>' + "".join(
+        f'<circle cx="{x}" cy="{y}" r="6" fill="#2E2340"/><circle cx="{x-2}" cy="{y-2}" r="1.6" fill="#fff" opacity=".35"/>'
+        for x, y in [(26,24),(38,24),(20,34),(32,33),(44,34),(26,43),(38,43),(32,52)]),
+    "블랙커런트": '<path d="M14 14c10-2 22 2 30 12" stroke="#6B4A2E" stroke-width="2" fill="none"/><path d="M14 14c-2 6 2 10 8 10-1-5-4-8-8-10z" fill="#5E9A4A"/>' + "".join(
+        f'<path d="M{x0},{y0} L{x},{y-8}" stroke="#6B4A2E" stroke-width="1.5"/><circle cx="{x}" cy="{y}" r="8" fill="#2A2238"/><circle cx="{x-3}" cy="{y-3}" r="2" fill="#fff" opacity=".35"/><circle cx="{x}" cy="{y+7}" r="1.4" fill="#6B4A2E"/>'
+        for x0, y0, x, y in [(22,16,20,36),(30,18,34,40),(38,22,46,34),(28,17,28,52)]),
+    "블러드오렌지": '<circle cx="32" cy="34" r="23" fill="#E8762E"/><circle cx="32" cy="34" r="19.5" fill="#FBE3CF"/><circle cx="32" cy="34" r="17.5" fill="#B8323A"/>'
+                   '<g stroke="#FBE3CF" stroke-width="2"><path d="M32 16.5v35M14.5 34h35M19.6 21.6l24.8 24.8M44.4 21.6L19.6 46.4"/></g><circle cx="32" cy="34" r="3" fill="#FBE3CF"/>'
+                   '<g fill="#E0606A" opacity=".7"><circle cx="25" cy="27" r="2"/><circle cx="40" cy="40" r="2"/><circle cx="24" cy="42" r="1.6"/></g>',
+    "토마토": '<path d="M32 18c14 0 23 8 23 19s-10 19-23 19S9 48 9 37s9-19 23-19z" fill="#6A2E2A"/>'
+              '<path d="M22 22c-3 6-3 18 1 28M42 22c3 6 3 18-1 28" stroke="#4E1F1C" stroke-width="1.5" fill="none" opacity=".6"/>'
+              '<path d="M32 22l-8-5 6 0-3-6 6 4 3-6 1 7 7-2-5 5 8 2z" fill="#3E6A2E"/><ellipse cx="20" cy="33" rx="4" ry="6" fill="#fff" opacity=".2"/>',
+    "감초": '<g stroke-linecap="round"><path d="M14 50L44 14" stroke="#6B4A2E" stroke-width="7"/><path d="M22 54L52 18" stroke="#8A5A32" stroke-width="7"/>'
+            '<path d="M10 42L38 10" stroke="#7A4E2C" stroke-width="6"/></g>'
+            '<g fill="#E8D3A8"><ellipse cx="44" cy="14" rx="3.5" ry="3" /><ellipse cx="52" cy="18" rx="3.5" ry="3"/><ellipse cx="38" cy="10" rx="3" ry="2.6"/></g>',
+})
+
 def icon(note):
     for key in sorted(ICONS, key=len, reverse=True):  # 긴 키워드 먼저 (허브티 → 허브, 홍차 → 홍차)
         if key in note:
