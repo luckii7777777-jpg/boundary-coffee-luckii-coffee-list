@@ -7,7 +7,9 @@
 body{font-family:'Pretendard',sans-serif;color:#2E221B;margin:0;padding:12mm;background:#fff;word-break:keep-all}
 h2{font-size:14px;color:#6B5A4E;margin:0 0 6mm;font-weight:700}
 .counter{width:90mm;border:1.5px solid #2E221B;border-radius:6mm;padding:8mm;text-align:center;margin-bottom:12mm;page-break-inside:avoid}
-.counter .b{font-weight:900;letter-spacing:.2em;font-size:13px}
+.counter .b{font-weight:900;font-size:12px;color:#A64A34;margin-top:2mm}
+.chars{display:flex;align-items:flex-end;justify-content:center;gap:2mm}.chars img:first-child{width:34mm}.chars img:last-child{width:19mm}.chars span{color:#B9AE9E;font-weight:900;padding-bottom:3mm}
+.lbl .mini{width:12mm;display:block;margin-bottom:1mm}
 .counter img{width:60mm;height:60mm;display:block;margin:4mm auto}
 .counter h1{font-size:20px;margin:0}
 .counter p{font-size:11px;color:#6B5A4E;margin:2mm 0 0}
@@ -21,8 +23,8 @@ h2{font-size:14px;color:#6B5A4E;margin:0 0 6mm;font-weight:700}
 @media print{.tip{display:none}body{padding:0}}
 </style></head><body>
 <h2>매장 카운터 · 메뉴판용 (고정 QR — 원두가 바뀌어도 다시 인쇄하지 않아도 됩니다)</h2>
-<div class="counter"><div class="b">THE BOUNDARY</div><img src="qr/home.svg" alt=""><h1>지금 내리는 원두</h1><p>카메라로 찍으면 산지와 향미 이야기를 볼 수 있어요</p></div>
+<div class="counter"><div class="chars"><img src="assets/img/tb_duo.webp" alt=""><span>×</span><img src="assets/img/lucki_cow.webp" alt=""></div><div class="b">더바운더리 커피로스터스 x 러키 필터커피 리스트</div><img src="qr/home.svg" alt=""><h1>지금 내리는 원두</h1><p>카메라로 찍으면 산지와 향미 이야기를 볼 수 있어요</p></div>
 <h2>원두 봉투 라벨용 (원두마다 하나)</h2>
-<div class="grid"><div class="lbl"><img src="qr/colombia-rosario-castillo-caramel-whisky.svg" alt=""><div><b>콜롬비아</b><span>로사리오 카스티요 워시드 카라멜 위스키</span><small>찍으면 원두 이야기가 열려요</small></div></div><div class="lbl"><img src="qr/ethiopia-gogugu-g1-natural.svg" alt=""><div><b>에티오피아</b><span>고구구 G1 내추럴</span><small>찍으면 원두 이야기가 열려요</small></div></div><div class="lbl"><img src="qr/ethiopia-guji-buku-abel-g1-washed.svg" alt=""><div><b>에티오피아</b><span>구지 부쿠 아벨 G1 워시드</span><small>찍으면 원두 이야기가 열려요</small></div></div><div class="lbl"><img src="qr/guatemala-finca-holanda-geisha-coe6.svg" alt=""><div><b>과테말라</b><span>핀카 올란다 게이샤 내추럴</span><small>찍으면 원두 이야기가 열려요</small></div></div><div class="lbl"><img src="qr/kenya-aiagaks-ab-toh.svg" alt=""><div><b>케냐</b><span>이아가즈 AB</span><small>찍으면 원두 이야기가 열려요</small></div></div><div class="lbl"><img src="qr/kenya-kiambu-aa.svg" alt=""><div><b>케냐</b><span>키암부 AA FAQ</span><small>찍으면 원두 이야기가 열려요</small></div></div><div class="lbl"><img src="qr/la-pradera-castillo-honey.svg" alt=""><div><b>콜롬비아</b><span>라 프라데라 카스티요 허니 피치</span><small>찍으면 원두 이야기가 열려요</small></div></div></div>
+<div class="grid"><div class="lbl"><img src="qr/colombia-rosario-castillo-caramel-whisky.svg" alt=""><div><img class="mini" src="assets/img/tb_duo.webp" alt=""><b>콜롬비아</b><span>로사리오 카스티요 워시드 카라멜 위스키</span><small>찍으면 원두 이야기가 열려요</small></div></div><div class="lbl"><img src="qr/ethiopia-gogugu-g1-natural.svg" alt=""><div><img class="mini" src="assets/img/tb_duo.webp" alt=""><b>에티오피아</b><span>고구구 G1 내추럴</span><small>찍으면 원두 이야기가 열려요</small></div></div><div class="lbl"><img src="qr/ethiopia-guji-buku-abel-g1-washed.svg" alt=""><div><img class="mini" src="assets/img/tb_duo.webp" alt=""><b>에티오피아</b><span>구지 부쿠 아벨 G1 워시드</span><small>찍으면 원두 이야기가 열려요</small></div></div><div class="lbl"><img src="qr/guatemala-finca-holanda-geisha-coe6.svg" alt=""><div><img class="mini" src="assets/img/tb_duo.webp" alt=""><b>과테말라</b><span>핀카 올란다 게이샤 내추럴</span><small>찍으면 원두 이야기가 열려요</small></div></div><div class="lbl"><img src="qr/kenya-aiagaks-ab-toh.svg" alt=""><div><img class="mini" src="assets/img/tb_duo.webp" alt=""><b>케냐</b><span>이아가즈 AB</span><small>찍으면 원두 이야기가 열려요</small></div></div><div class="lbl"><img src="qr/kenya-kiambu-aa.svg" alt=""><div><img class="mini" src="assets/img/tb_duo.webp" alt=""><b>케냐</b><span>키암부 AA FAQ</span><small>찍으면 원두 이야기가 열려요</small></div></div><div class="lbl"><img src="qr/la-pradera-castillo-honey.svg" alt=""><div><img class="mini" src="assets/img/tb_duo.webp" alt=""><b>콜롬비아</b><span>라 프라데라 카스티요 허니 피치</span><small>찍으면 원두 이야기가 열려요</small></div></div></div>
 <p class="tip">브라우저 인쇄(⌘P / Ctrl+P)로 출력하세요. QR은 가로 2cm 이상으로 인쇄해야 잘 찍힙니다.</p>
 </body></html>

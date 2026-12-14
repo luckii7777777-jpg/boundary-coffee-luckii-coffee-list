@@ -430,7 +430,7 @@ def make_qr(url, name):
 def print_page(beans):
     now = [b for b in beans if b.get("status") != "past"]
     labels = "".join(
-        f'<div class="lbl"><img src="qr/{e(b["slug"])}.svg" alt=""><div><b>{e(b.get("country_ko", ""))}</b>'
+        f'<div class="lbl"><img src="qr/{e(b["slug"])}.svg" alt=""><div><img class="mini" src="assets/img/tb_duo.webp" alt=""><b>{e(b.get("country_ko", ""))}</b>'
         f'<span>{e(b["name_ko"])}</span><small>찍으면 원두 이야기가 열려요</small></div></div>' for b in now)
     return f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -441,7 +441,9 @@ def print_page(beans):
 body{{font-family:'Pretendard',sans-serif;color:#2E221B;margin:0;padding:12mm;background:#fff;word-break:keep-all}}
 h2{{font-size:14px;color:#6B5A4E;margin:0 0 6mm;font-weight:700}}
 .counter{{width:90mm;border:1.5px solid #2E221B;border-radius:6mm;padding:8mm;text-align:center;margin-bottom:12mm;page-break-inside:avoid}}
-.counter .b{{font-weight:900;letter-spacing:.2em;font-size:13px}}
+.counter .b{{font-weight:900;font-size:12px;color:#A64A34;margin-top:2mm}}
+.chars{{display:flex;align-items:flex-end;justify-content:center;gap:2mm}}.chars img:first-child{{width:34mm}}.chars img:last-child{{width:19mm}}.chars span{{color:#B9AE9E;font-weight:900;padding-bottom:3mm}}
+.lbl .mini{{width:12mm;display:block;margin-bottom:1mm}}
 .counter img{{width:60mm;height:60mm;display:block;margin:4mm auto}}
 .counter h1{{font-size:20px;margin:0}}
 .counter p{{font-size:11px;color:#6B5A4E;margin:2mm 0 0}}
@@ -455,7 +457,7 @@ h2{{font-size:14px;color:#6B5A4E;margin:0 0 6mm;font-weight:700}}
 @media print{{.tip{{display:none}}body{{padding:0}}}}
 </style></head><body>
 <h2>매장 카운터 · 메뉴판용 (고정 QR — 원두가 바뀌어도 다시 인쇄하지 않아도 됩니다)</h2>
-<div class="counter"><div class="b">{e(SITE['brand_en'])}</div><img src="qr/home.svg" alt=""><h1>지금 내리는 원두</h1><p>카메라로 찍으면 산지와 향미 이야기를 볼 수 있어요</p></div>
+<div class="counter"><div class="chars"><img src="assets/img/tb_duo.webp" alt=""><span>×</span><img src="assets/img/lucki_cow.webp" alt=""></div><div class="b">더바운더리 커피로스터스 x 러키 필터커피 리스트</div><img src="qr/home.svg" alt=""><h1>지금 내리는 원두</h1><p>카메라로 찍으면 산지와 향미 이야기를 볼 수 있어요</p></div>
 <h2>원두 봉투 라벨용 (원두마다 하나)</h2>
 <div class="grid">{labels}</div>
 <p class="tip">브라우저 인쇄(⌘P / Ctrl+P)로 출력하세요. QR은 가로 2cm 이상으로 인쇄해야 잘 찍힙니다.</p>
