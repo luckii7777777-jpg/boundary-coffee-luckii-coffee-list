@@ -457,7 +457,7 @@ h2{{font-size:14px;color:#6B5A4E;margin:0 0 6mm;font-weight:700}}
 @media print{{.tip{{display:none}}body{{padding:0}}}}
 </style></head><body>
 <h2>매장 카운터 · 메뉴판용 (고정 QR — 원두가 바뀌어도 다시 인쇄하지 않아도 됩니다)</h2>
-<div class="counter"><div class="chars"><img src="assets/img/tb_duo.webp" alt=""><span>×</span><img src="assets/img/lucki_cow.webp" alt=""></div><div class="b">더바운더리 커피로스터스 x 러키 필터커피 리스트</div><img src="qr/home.svg" alt=""><h1>지금 내리는 원두</h1><p>카메라로 찍으면 산지와 향미 이야기를 볼 수 있어요</p></div>
+<div class="counter"><div class="chars"><img src="assets/img/tb_duo.webp" alt=""><span>×</span><img src="assets/img/lucki_cow.webp" alt=""></div><img src="qr/home.svg" alt=""><h1>지금 내리는 원두</h1><p>카메라로 찍으면 산지와 향미 이야기를 볼 수 있어요</p></div>
 <h2>원두 봉투 라벨용 (원두마다 하나)</h2>
 <div class="grid">{labels}</div>
 <p class="tip">브라우저 인쇄(⌘P / Ctrl+P)로 출력하세요. QR은 가로 2cm 이상으로 인쇄해야 잘 찍힙니다.</p>
