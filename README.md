@@ -2,6 +2,8 @@
 
 손님이 QR코드를 찍으면 원두 정보를 바로 볼 수 있게 하는 사이트입니다.
 
+흐름: **① 원두 고르기**(산지 나라가 색칠된 세계지도 + 원두 카드) → **② 산지**(확대 지도, 농장 정보, 생산과정) → **③ 향미**(노트, 향미 강도, 평가 점수, 로스팅)
+
 - 매장 카운터·메뉴판 QR → `https://yohanle1985-ship-it.github.io/boundary-coffee/` (지금 내리는 원두 목록, 주소 고정)
 - 원두 봉투 라벨 QR → `https://yohanle1985-ship-it.github.io/boundary-coffee/beans/<slug>/` (원두별 상세)
 
@@ -13,6 +15,7 @@
 | `site.json` | 사이트 주소와 브랜드 이름 |
 | `assets/style.css` | 페이지 디자인 |
 | `build.py` | `docs/` 폴더에 페이지·QR·인쇄 시트를 생성 |
+| `geo.py`, `data/` | 산지 지도 생성 (Natural Earth 국가 경계 데이터, world-atlas) |
 | `docs/` | GitHub Pages가 서비스하는 결과물 (직접 고치지 않음) |
 
 ## 새 원두 등록
@@ -33,6 +36,11 @@ JSON의 `"status"`를 `"past"`로 바꾸세요. 목록에서는 내려가 "지�
 - `status`: `on_sale` 또는 `past` / `added`: 등록일(YYYY-MM-DD, 목록 정렬용) / `no`: 생두사 번호
 - 이름·산지: `name_ko`, `name_en`, `country_ko/en`, `region_ko/en`, `farm_ko/en`, `producer_ko/en`, `coop_ko/en`, `variety_ko/en`, `process_ko/en`
 - `elevation`, `harvest`, `harvest_note`, `packing`, `packing_note`
+- `map`: `{"country": "Colombia", "points": [{"lat": 4.53, "lon": -75.68, "label": "킨디오, 아르메니아"}]}`
+  - `country`는 지도 데이터의 영문 국가명(Natural Earth 기준: Colombia, Ethiopia, Kenya, Brazil, Guatemala, Costa Rica, Rwanda, Tanzania, United States of America …)
+  - 나라 색은 `build.py`의 `COUNTRY_COLORS`에서 자동 지정. 바꾸려면 `"color": "#hex"` 추가
+  - `points`는 생산지역 위치(위도·경도)와 지도에 표시할 이름
+- `process_steps`(선택): `[{"title": "수확", "body": "…"}]` — 없으면 가공방식(워시드·내추럴·허니·무산소)에 맞는 일반 과정이 자동으로 들어가고 "일반적인 과정" 안내가 붙음. 특수 가공(코퍼먼트, 과일 발효 등)은 직접 적어야 표시됨. `process_character`로 한 줄 특징 지정
 - `notes`: 향미 노트 배열 (색은 노트 이름으로 자동 지정)
 - `headline`: 한 줄 요약. `*강조*`는 형광펜 표시, 줄바꿈은 `\n`
 - `summary`: 향미 설명 문단

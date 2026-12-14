@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """더바운더리 원두 소개 사이트 생성기.
 
-beans/*.json  → docs/index.html            (지금 내리는 원두 목록 · 매장 고정 QR이 가리키는 곳)
-              → docs/beans/<slug>/index.html (원두 상세 · 봉투 라벨 QR이 가리키는 곳)
+beans/*.json  → docs/index.html            (① 원두 고르기: 산지 지도 + 원두 카드 · 매장 고정 QR이 가리키는 곳)
+              → docs/beans/<slug>/index.html (① 원두 → ② 산지·농장·생산과정 → ③ 향미 · 봉투 라벨 QR이 가리키는 곳)
               → docs/qr/*.png, *.svg        (QR 이미지)
               → docs/print.html             (카운터 카드 + 봉투 라벨 인쇄 시트)
 
@@ -15,6 +15,8 @@ from pathlib import Path
 
 import qrcode
 import qrcode.image.svg
+
+import geo
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs"
@@ -147,116 +149,187 @@ def page(title, desc, css_path, body):
 def bean_url(b):
     return f"{BASE}beans/{b['slug']}/"
 
-# ---------- 상세 페이지 ----------
+# ---------- 나라 색 · 지도 ----------
+COUNTRY_COLORS = {
+    "Colombia": "#E0A33A", "Ethiopia": "#6E9A54", "Kenya": "#B5483F", "Brazil": "#3E8A6A", "Guatemala": "#4F7FB0",
+    "Costa Rica": "#C9663B", "Panama": "#8E5BA8", "Rwanda": "#D07C3A", "Burundi": "#7E9A3A", "Honduras": "#5B9AA0",
+    "Peru": "#A85A6A", "Indonesia": "#8A6E3A", "Mexico": "#C04F3A", "El Salvador": "#3D6BA8", "Yemen": "#9A7A3A",
+    "Tanzania": "#4A8F8A", "Nicaragua": "#5A7FA8", "Bolivia": "#8A5A3A", "Ecuador": "#C8A23A", "Uganda": "#A0603A",
+    "India": "#D08A2A", "Laos": "#6A8A4A", "Vietnam": "#B0503A", "China": "#A83A3A", "Papua New Guinea": "#3A7A5A",
+    "Myanmar": "#8A6A2A", "Jamaica": "#2F8A6A", "United States of America": "#5A6AA8",
+}
+
+def country_color(b):
+    name = b.get("map", {}).get("country") or b.get("country_en", "")
+    return b.get("map", {}).get("color") or COUNTRY_COLORS.get(name, FALLBACK[hash(name) % len(FALLBACK)])
+
+def country_key(b):
+    return re.sub(r"[^a-z0-9]+", "-", (b.get("map", {}).get("country") or b.get("country_en", "")).lower()).strip("-")
+
+# ---------- 가공방식별 생산과정 (일반적인 과정) ----------
+PROCESS_TEMPLATES = {
+    "washed": ("깔끔하고 선명한 산미", [
+        ("수확", "잘 익은 빨간 커피 체리만 골라 땁니다."),
+        ("펄핑", "체리의 껍질과 과육을 벗겨 씨앗을 꺼냅니다."),
+        ("발효", "물탱크에 담가 씨앗을 감싼 끈적한 점액질을 분해합니다."),
+        ("세척", "깨끗한 물로 남은 점액질을 씻어 냅니다."),
+        ("건조", "햇볕이나 건조대에서 천천히 말립니다."),
+        ("휴지·탈곡", "몇 주 쉬게 한 뒤 겉껍질(파치먼트)을 벗겨 생두로 만듭니다.")]),
+    "natural": ("진한 과일 향과 단맛", [
+        ("수확", "잘 익은 빨간 커피 체리만 골라 땁니다."),
+        ("선별", "덜 익거나 상한 체리를 골라 냅니다."),
+        ("체리째 건조", "과육을 벗기지 않은 채 여러 주 동안 뒤집어 가며 말립니다. 과육의 당분과 향이 씨앗에 스며듭니다."),
+        ("휴지", "마른 체리를 쉬게 해 수분을 고르게 맞춥니다."),
+        ("탈곡", "말라붙은 껍질과 과육을 한꺼번에 벗겨 생두로 만듭니다.")]),
+    "honey": ("깔끔함과 단맛 사이의 균형", [
+        ("수확", "잘 익은 빨간 커피 체리만 골라 땁니다."),
+        ("선별", "덜 익거나 상한 체리를 골라 냅니다."),
+        ("펄핑", "껍질과 과육만 벗기고, 씨앗을 감싼 꿀처럼 끈적한 점액질은 남겨 둡니다."),
+        ("점액질째 건조", "점액질이 붙은 채로 말립니다. 점액질의 당분이 단맛과 둥근 질감을 더합니다."),
+        ("휴지", "마른 파치먼트를 쉬게 해 수분을 고르게 맞춥니다."),
+        ("탈곡", "겉껍질을 벗겨 생두로 만듭니다.")]),
+    "anaerobic": ("독특하고 강렬한 발효 향", [
+        ("수확", "잘 익은 빨간 커피 체리만 골라 땁니다."),
+        ("밀폐 발효", "산소를 차단한 탱크에 넣어 정해진 시간 동안 발효합니다."),
+        ("건조", "발효를 마친 커피를 천천히 말립니다."),
+        ("휴지·탈곡", "쉬게 한 뒤 겉껍질을 벗겨 생두로 만듭니다.")]),
+}
+
+def process_info(b):
+    if b.get("process_steps"):
+        return b.get("process_character", ""), [(s["title"], s["body"]) for s in b["process_steps"]], False
+    t = (b.get("process_en", "") + " " + b.get("process_ko", "")).lower()
+    for key, words in (("anaerobic", ("anaerobic", "무산소")), ("honey", ("honey", "허니")),
+                       ("natural", ("natural", "내추럴")), ("washed", ("washed", "워시드", "fully"))):
+        if any(w in t for w in words):
+            ch, steps = PROCESS_TEMPLATES[key]
+            return ch, steps, True
+    return "", [], False
+
+# ---------- 상세 페이지: ① 원두 → ② 산지·농장·생산과정 → ③ 향미 ----------
 def bean_page(b):
     notes = b.get("notes", [])
     c1 = note_color(notes[0], 0) if notes else "#EE9A76"
     c2 = note_color(notes[1], 1) if len(notes) > 1 else "#D9962B"
     hero_bg = f"linear-gradient(160deg,{mix(c1,.72)} 0%,{mix(c2,.55)} 55%,{mix(c2,.2)} 100%)"
+    cc = country_color(b)
     scale = int(b.get("score_scale", 9))
-    scores = b.get("scores", {})
-    inten = b.get("intensity", {})
+    scores, inten = b.get("scores", {}), b.get("intensity", {})
 
     def cell(k, ko, en=""):
         if not ko:
             return ""
         return f'<div class="cell"><div class="k">{k}</div><div class="v">{e(ko)}{f"<small>{e(en)}</small>" if en else ""}</div></div>'
 
-    spec = "".join([
+    past = '<div class="pastbar">현재 판매가 끝난 원두입니다. 지금 내리는 원두는 목록에서 확인해 주세요.</div>' if b.get("status") == "past" else ""
+    origin = " · ".join(x for x in [b.get("country_en", "").upper(), (b.get("region_en", "").split(",")[0]).upper()] if x)
+    note_html = "".join(f'<div class="note">{dot(n, i)}<span>{e(n)}</span></div>' for i, n in enumerate(notes))
+    quick = "".join(f'<div><span>{k}</span><b>{e(v)}</b></div>' for k, v in
+                    (("가공", b.get("process_ko")), ("품종", b.get("variety_ko")), ("로스팅", b.get("roast_level"))) if v)
+
+    # ① 원두
+    step1 = f"""<header class="hero" id="bean" style="background:{hero_bg}">
+  {f'<div class="no">No. {e(b["no"])}</div>' if b.get("no") else ''}
+  <div class="origin">{e(origin)}</div>
+  <h1>{e(b["name_ko"])}</h1>
+  <div class="en">{e(b.get("name_en", "")).upper()}</div>
+  <div class="notes">{note_html}</div>
+  {f'<div class="quick">{quick}</div>' if quick else ''}
+</header>"""
+
+    # ② 산지 · 농장 · 생산과정
+    m = b.get("map", {})
+    world = geo.world_map({m["country"]: {"color": cc, "label": b.get("country_ko", "")}}) if m.get("country") else ""
+    zoom = geo.zoom_map(m["country"], cc, m.get("points", [])) if m.get("country") else ""
+    maps = ""
+    if world:
+        maps = (f'<div class="maps"><div class="mworld">{world}<p class="mcap"><i style="background:{cc}"></i>{e(b.get("country_ko", ""))}</p></div>'
+                f'<div class="mzoom">{zoom}</div></div>')
+    farm_cells = "".join([
         cell("원산지", b.get("country_ko"), b.get("country_en")), cell("생산지역", b.get("region_ko"), b.get("region_en")),
         cell("농장", b.get("farm_ko"), b.get("farm_en")), cell("농장주", b.get("producer_ko"), b.get("producer_en")),
-        cell("협동조합", b.get("coop_ko"), b.get("coop_en")), cell("품종", b.get("variety_ko"), b.get("variety_en")),
-        cell("가공방식", b.get("process_ko"), b.get("process_en")), cell("재배고도", b.get("elevation")),
+        cell("협동조합", b.get("coop_ko"), b.get("coop_en")), cell("재배고도", b.get("elevation")),
+        cell("품종", b.get("variety_ko"), b.get("variety_en")), cell("가공방식", b.get("process_ko"), b.get("process_en")),
         cell("수확시기", b.get("harvest"), b.get("harvest_note")), cell("산지포장", b.get("packing"), b.get("packing_note")),
     ])
+    rs, fs = b.get("region_story"), b.get("farm_story")
+    region_html = ""
+    if rs:
+        crops = "".join(f'<div><b>{e(c["when"])}</b><span>{e(c["label"])}</span></div>' for c in rs.get("crops", []))
+        region_html = (f'<div class="story-block"><h3>{e(rs["title"])}</h3>' + "".join(f'<p class="body">{e(p)}</p>' for p in rs.get("body", []))
+                       + (f'<div class="harvest">{crops}</div>' if crops else "")
+                       + (f'<p class="body small">{e(rs["crops_note"])}</p>' if rs.get("crops_note") else "") + "</div>")
+    farm_html = ""
+    if fs:
+        farm_html = f'<div class="story-block"><h3>{e(fs["title"])}</h3>' + "".join(f'<p class="body">{e(p)}</p>' for p in fs.get("body", [])) + "</div>"
+    ch, steps, generic = process_info(b)
+    proc_html = ""
+    if steps:
+        items = "".join(f'<li><span class="n">{i + 1}</span><div><b>{e(t)}</b><p>{e(d)}</p></div></li>' for i, (t, d) in enumerate(steps))
+        proc_html = (f'<div class="process"><h3>{e(b.get("process_ko", ""))} 가공은 이렇게 만들어져요</h3>'
+                     + (f'<p class="pchar">{e(ch)}</p>' if ch else "")
+                     + f'<ol class="steps">{items}</ol>'
+                     + ('<p class="caption">* 가공 방식의 일반적인 과정이며, 농장마다 세부 시간과 방법은 다릅니다.</p>' if generic else "") + "</div>")
+    step2 = f"""<section class="origin-sec" id="origin">
+  <div class="stepno">STEP 2</div><h2>어디에서 왔을까요</h2>
+  {maps}
+  <div class="grid">{farm_cells}</div>
+  {region_html}{farm_html}
+  {proc_html}
+</section>"""
 
-    past = '<div class="pastbar">현재 판매가 끝난 원두입니다. 지금 내리는 원두는 목록에서 확인해 주세요.</div>' if b.get("status") == "past" else ""
-
-    sec_scores = ""
+    # ③ 향미
+    radar_html = ""
     if scores:
-        sec_scores = f"""<section>
-  <div class="eyebrow">Cupping Score</div><h2>커피 품질 평가</h2>
-  <div class="scores-wrap"><div class="radar">{radar(scores, scale)}</div><div class="bars">{bars(scores, scale)}</div></div>
-  <p class="caption">* {scale}점 척도 기준 평가입니다.</p>
-</section>"""
-
-    sec_int = ""
-    if inten or b.get("descriptors"):
-        meters = "".join(
-            f'<div class="meter"><div class="lab"><span>{lab}</span><b>{e(inten[k])} / 15</b></div>'
-            f'<div class="rail"><div class="fill" style="width:{float(inten[k]) / 15 * 100:.1f}%"></div></div>'
-            f'<div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span></div></div>'
-            for k, lab in INTENSITY_KEYS if k in inten)
-        tags = "".join(f'<span class="tag{" main" if d.get("main") else ""}">{e(d["label"])}</span>' for d in b.get("descriptors", []))
-        sec_int = f"""<section class="intensity">
-  <div class="eyebrow">Descriptive Assessment</div><h2>향미 강도</h2>
-  {meters}
-  {f'<p class="sub">향기 특성</p><div class="tags">{tags}</div>' if tags else ''}
-</section>"""
-
-    sec_roast = ""
+        radar_html = (f'<div class="sub-h">커피 품질 평가</div><div class="scores-wrap"><div class="radar">{radar(scores, scale)}</div>'
+                      f'<div class="bars">{bars(scores, scale)}</div></div><p class="caption">* {scale}점 척도 기준 평가입니다.</p>')
+    meters = "".join(
+        f'<div class="meter"><div class="lab"><span>{lab}</span><b>{e(inten[k])} / 15</b></div>'
+        f'<div class="rail"><div class="fill" style="width:{float(inten[k]) / 15 * 100:.1f}%"></div></div>'
+        f'<div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span></div></div>'
+        for k, lab in INTENSITY_KEYS if k in inten)
+    tags = "".join(f'<span class="tag{" main" if d.get("main") else ""}">{e(d["label"])}</span>' for d in b.get("descriptors", []))
+    inten_html = ""
+    if meters or tags:
+        inten_html = (f'<div class="sub-h">향미 강도</div>{meters}' + (f'<p class="sub">향기 특성</p><div class="tags">{tags}</div>' if tags else ""))
+    roast_html = ""
     if b.get("roast_level") or b.get("agtron"):
         stats = ""
         if b.get("agtron"):
             stats += f'<div class="stat"><div class="k">아그트론 수치</div><div class="v">{e(b["agtron"]).replace("-", " – ")} <small>Agtron</small></div></div>'
         if b.get("density"):
             stats += f'<div class="stat"><div class="k">생두 용적 밀도</div><div class="v">{e(b["density"])} <small>g/ml</small></div></div>'
-        sec_roast = f"""<section>
-  <div class="eyebrow">Roasting Point</div><h2>로스팅 배출 포인트</h2>
-  {f'<p class="body">{e(b["roast_note"])}</p>' if b.get("roast_note") else ''}
-  <div class="roast-line">{roast_line(b.get("roast_level", ""))}</div>
-  {f'<div class="agtron">{agtron_row(b["agtron"])}</div><p class="caption center">로스팅 단계 (Agtron 수치)</p>' if b.get("agtron") else ''}
-  <div class="stats">{stats}</div>
+        roast_html = (f'<div class="sub-h">로스팅 배출 포인트</div>'
+                      + (f'<p class="body">{e(b["roast_note"])}</p>' if b.get("roast_note") else "")
+                      + f'<div class="roast-line">{roast_line(b.get("roast_level", ""))}</div>'
+                      + (f'<div class="agtron">{agtron_row(b["agtron"])}</div><p class="caption center">로스팅 단계 (Agtron 수치)</p>' if b.get("agtron") else "")
+                      + f'<div class="stats">{stats}</div>')
+    note_cards = "".join(f'<div class="ncard" style="background:{mix(note_color(n, i), .82)}">{dot(n, i)}<b>{e(n)}</b></div>' for i, n in enumerate(notes))
+    step3 = f"""<section class="taste-sec" id="taste">
+  <div class="stepno">STEP 3</div><h2>어떤 맛이 날까요</h2>
+  {f'<p class="quote">{headline(b["headline"])}</p>' if b.get("headline") else ''}
+  {f'<div class="ncards">{note_cards}</div>' if note_cards else ''}
+  {f'<p class="body">{e(b["summary"])}</p>' if b.get("summary") else ''}
+  {inten_html}
+  {radar_html}
+  {roast_html}
 </section>"""
 
-    blocks = ""
-    rs = b.get("region_story")
-    if rs:
-        crops = "".join(f'<div><b>{e(c["when"])}</b><span>{e(c["label"])}</span></div>' for c in rs.get("crops", []))
-        blocks += (f'<div class="block"><div class="eyebrow">Region</div><h2>{e(rs["title"])}</h2>'
-                   + "".join(f'<p class="body">{e(p)}</p>' for p in rs.get("body", []))
-                   + (f'<div class="harvest">{crops}</div>' if crops else "")
-                   + (f'<p class="body small">{e(rs["crops_note"])}</p>' if rs.get("crops_note") else "") + "</div>")
-    fs = b.get("farm_story")
-    if fs:
-        blocks += (f'<div class="block"><div class="eyebrow">Farm</div><h2>{e(fs["title"])}</h2>'
-                   + "".join(f'<p class="body">{e(p)}</p>' for p in fs.get("body", [])) + "</div>")
-    sec_story = f'<section class="story">{blocks}</section>' if blocks else ""
-
-    origin = " · ".join(x for x in [b.get("country_en", "").upper(), (b.get("region_en", "").split(",")[0]).upper()] if x)
-    note_html = "".join(f'<div class="note">{dot(n, i)}<span>{e(n)}</span></div>' for i, n in enumerate(notes))
-
-    body = f"""<nav class="top"><a href="../../">← 지금 내리는 원두</a><span>{e(SITE['brand_en'])}</span></nav>
-{past}
-<header class="hero" style="background:{hero_bg}">
-  {f'<div class="no">No. {e(b["no"])}</div>' if b.get("no") else ''}
-  <div class="origin">{e(origin)}</div>
-  <h1>{e(b["name_ko"])}</h1>
-  <div class="en">{e(b.get("name_en", "")).upper()}</div>
-  <div class="notes">{note_html}</div>
-</header>
-<section class="summary">
-  <div class="eyebrow">Flavor Summary</div>
-  {f'<p class="quote">{headline(b["headline"])}</p>' if b.get("headline") else ''}
-  {f'<p class="body">{e(b["summary"])}</p>' if b.get("summary") else ''}
-</section>
-<section class="spec"><div class="eyebrow">Coffee Profile</div><h2>커피 생산 정보</h2><div class="grid">{spec}</div></section>
-{sec_scores}
-{sec_int}
-{sec_roast}
-{sec_story}"""
+    nav = """<nav class="steps-nav"><a href="../../" class="back">← 원두 고르기</a>
+<a href="#bean"><span>1</span>원두</a><a href="#origin"><span>2</span>산지</a><a href="#taste"><span>3</span>향미</a></nav>"""
+    body = f"{nav}\n{past}\n{step1}\n{step2}\n{step3}"
     title = f"{b.get('country_ko', '')} {b['name_ko']} | {SITE['brand_en']}"
     desc = f"{', '.join(notes)} · {b.get('process_ko', '')} · {SITE['brand_ko']}"
     return page(title, desc, "../../assets/style.css", body)
 
-# ---------- 목록 페이지 ----------
-def card(b, i):
+# ---------- 목록 페이지: ① 원두 고르기 (지도 + 카드) ----------
+def card(b):
     notes = b.get("notes", [])
-    c1 = note_color(notes[0], 0) if notes else "#EE9A76"
+    cc = country_color(b)
     chips = "".join(f'<span class="chip"><i style="background:{note_color(n, j)}"></i>{e(n)}</span>' for j, n in enumerate(notes))
     meta = " · ".join(x for x in [b.get("process_ko"), b.get("variety_ko"), b.get("roast_level")] if x)
     return (f'<a class="card" href="beans/{e(b["slug"])}/">'
-            f'<div class="ctop" style="background:linear-gradient(135deg,{mix(c1,.7)},{mix(c1,.35)})">'
+            f'<div class="ctop" style="background:linear-gradient(135deg,{mix(cc,.55)},{cc})">'
             f'<span class="corigin">{e(b.get("country_ko", ""))} · {e(b.get("region_ko", ""))}</span></div>'
             f'<div class="cbody"><h3>{e(b["name_ko"])}</h3><p class="cmeta">{e(meta)}</p><div class="chips">{chips}</div>'
             f'<span class="more">자세히 보기 →</span></div></a>')
@@ -264,19 +337,39 @@ def card(b, i):
 def index_page(beans):
     now = [b for b in beans if b.get("status") != "past"]
     past = [b for b in beans if b.get("status") == "past"]
-    cards = "".join(card(b, i) for i, b in enumerate(now)) or '<p class="body">지금 준비 중인 원두가 곧 올라옵니다.</p>'
+    groups = {}
+    for b in now:
+        groups.setdefault(country_key(b), []).append(b)
+    hl, legend = {}, ""
+    for key, bs in groups.items():
+        b0 = bs[0]
+        name = b0.get("map", {}).get("country") or b0.get("country_en", "")
+        label = f'{b0.get("country_ko", "")} ({len(bs)})'
+        hl[name] = {"color": country_color(b0), "href": f"#c-{key}", "label": label}
+        legend += f'<a href="#c-{key}" class="lg"><i style="background:{country_color(b0)}"></i>{e(label)}</a>'
+    sections = ""
+    for key, bs in groups.items():
+        b0 = bs[0]
+        sections += (f'<div class="cgroup" id="c-{key}"><h2><i style="background:{country_color(b0)}"></i>{e(b0.get("country_ko", ""))}</h2>'
+                     f'<div class="cards">{"".join(card(b) for b in bs)}</div></div>')
+    if not sections:
+        sections = '<p class="body">지금 준비 중인 원두가 곧 올라옵니다.</p>'
     past_html = ""
     if past:
         items = "".join(f'<li><a href="beans/{e(b["slug"])}/">{e(b.get("country_ko", ""))} {e(b["name_ko"])}</a></li>' for b in past)
         past_html = f'<section class="pastlist"><details><summary>지난 원두 보기 ({len(past)})</summary><ul>{items}</ul></details></section>'
     body = f"""<header class="ihero">
   <div class="brandmark">{e(SITE['brand_en'])}</div>
-  <h1>지금 내리는 원두</h1>
-  <p>원두를 눌러 산지와 향미, 로스팅 정보를 확인해 보세요.</p>
+  <h1>오늘의 원두를 골라 보세요</h1>
+  <p>지도에서 색칠된 나라가 지금 내리는 원두의 산지예요.</p>
 </header>
-<section class="cards">{cards}</section>
+<section class="pick">
+  <div class="imap">{geo.world_map(hl)}</div>
+  <div class="legend">{legend}</div>
+  {sections}
+</section>
 {past_html}"""
-    return page(f"지금 내리는 원두 | {SITE['brand_en']}", f"{SITE['brand_ko']}에서 지금 내리는 원두와 향미 정보", "assets/style.css", body)
+    return page(f"오늘의 원두 | {SITE['brand_en']}", f"{SITE['brand_ko']}에서 지금 내리는 원두와 산지, 향미 정보", "assets/style.css", body)
 
 # ---------- QR ----------
 def make_qr(url, name):
