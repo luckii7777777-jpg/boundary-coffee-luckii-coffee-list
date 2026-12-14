@@ -127,8 +127,21 @@ def headline(s):
     s = e(s).replace("\n", "<br>")
     return re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
 
+# ---------- 캐릭터 안내 ----------
+def guide(img, text, who="tb"):
+    return (f'<div class="guide {who}"><img src="{{IMG}}{img}" alt="" loading="lazy">'
+            f'<p class="bubble">{text}</p></div>')
+
+COLLAB = """<section class="collab">
+  <div class="collab-chars"><img src="{IMG}tb_duo.webp" alt="더바운더리 캐릭터"><span class="x">×</span><img src="{IMG}lucki_cow.webp" alt="러키 캐릭터"></div>
+  <h2>The Boundary × Lucki</h2>
+  <p>더바운더리 커피로스터스와 러키가 함께 원두 이야기를 전해요.<br>
+  빨간 베레모의 더바운더리 친구들과 클로버 소 러키가 원두 고르기를 도와줄게요.</p>
+</section>"""
+
 # ---------- 공통 틀 ----------
 def page(title, desc, css_path, body):
+    img = css_path.replace("style.css", "img/")
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -144,8 +157,9 @@ def page(title, desc, css_path, body):
 </head>
 <body>
 <div class="page">
-{body}
-<footer><div class="brand">{e(SITE['brand_en'])}</div><p>{e(SITE['brand_ko'])} · {e(SITE['tagline'])}</p></footer>
+{body.replace("{IMG}", img)}
+{COLLAB.replace("{IMG}", img)}
+<footer><img src="{img}tb_logo.webp" alt="{e(SITE['brand_en'])}" class="flogo"><p>{e(SITE['brand_ko'])} · with Lucki</p></footer>
 </div>
 </body>
 </html>
@@ -219,7 +233,7 @@ def bean_page(b):
     notes = b.get("notes", [])
     c1 = note_color(notes[0], 0) if notes else "#EE9A76"
     c2 = note_color(notes[1], 1) if len(notes) > 1 else "#D9962B"
-    hero_bg = f"linear-gradient(160deg,{mix(c1,.72)} 0%,{mix(c2,.55)} 55%,{mix(c2,.2)} 100%)"
+    hero_bg = f"linear-gradient(160deg,{mix(c1,.85)} 0%,{mix(c2,.72)} 60%,{mix(c2,.5)} 100%)"
     cc = country_color(b)
     scale = int(b.get("score_scale", 9))
     scores, inten = b.get("scores", {}), b.get("intensity", {})
@@ -240,7 +254,9 @@ def bean_page(b):
     names_html = ""
     if parts:
         items = "".join(f'<li><b>{e(p["term"])}</b><p>{e(p.get("meaning", ""))}</p></li>' for p in parts)
-        names_html = f'<section class="names"><div class="stepno">이름 풀이</div><h2>이름에 담긴 뜻</h2><ul class="nparts">{items}</ul></section>'
+        names_html = (f'<section class="names"><div class="stepno">이름 풀이</div><h2>이름에 담긴 뜻</h2>'
+                      + guide("tb_duo.webp", "원두 이름은 암호 같지만, 하나씩 풀면 이 원두의 이야기가 보여요!")
+                      + f'<ul class="nparts">{items}</ul></section>')
     award = f'<div class="award">{e(b["award"])}</div>' if b.get("award") else ""
 
     # ① 원두
@@ -290,6 +306,7 @@ def bean_page(b):
                      + ('<p class="caption">* 가공 방식의 일반적인 과정이며, 농장마다 세부 시간과 방법은 다릅니다.</p>' if generic else "") + "</div>")
     step2 = f"""<section class="origin-sec" id="origin">
   <div class="stepno">STEP 2</div><h2>어디에서 왔을까요</h2>
+  {guide("tb_duo.webp", "지도에 색칠된 나라가 이 원두의 고향이에요. 같이 가 볼까요?")}
   {maps}
   <div class="grid">{farm_cells}</div>
   {region_html}{farm_html}
@@ -329,6 +346,7 @@ def bean_page(b):
     note_cards = "".join(f'<div class="ncard" style="background:{mix(note_color(n, i), .82)}">{dot(n, i)}<b>{e(n)}</b></div>' for i, n in enumerate(notes))
     step3 = f"""<section class="taste-sec" id="taste">
   <div class="stepno">STEP 3</div><h2>어떤 맛이 날까요</h2>
+  {guide("lucki_cow.webp", "러키가 맛 노트를 알려 줄게요! 그림을 보면서 어떤 맛일지 떠올려 보세요.", "lk")}
   {f'<p class="quote">{headline(b["headline"])}</p>' if b.get("headline") else ''}
   {f'<div class="ncards">{note_cards}</div>' if note_cards else ''}
   {f'<p class="body">{e(b["summary"])}</p>' if b.get("summary") else ''}
@@ -338,7 +356,7 @@ def bean_page(b):
   {roast_html}
 </section>"""
 
-    nav = """<nav class="steps-nav"><a href="../../" class="back">← 원두 고르기</a>
+    nav = """<nav class="steps-nav"><a href="../../" class="back"><img src="{IMG}tb_duo.webp" alt="" class="navlogo"><span class="bt">원두 고르기</span></a>
 <a href="#bean"><span>1</span>원두</a><a href="#origin"><span>2</span>산지</a><a href="#taste"><span>3</span>향미</a></nav>"""
     body = f"{nav}\n{past}\n{step1}\n{step2}\n{step3}"
     title = f"{b.get('country_ko', '')} {b['name_ko']} | {SITE['brand_en']}"
@@ -389,9 +407,8 @@ def index_page(beans):
         items = "".join(f'<li><a href="beans/{e(b["slug"])}/">{e(b.get("country_ko", ""))} {e(b["name_ko"])}</a></li>' for b in past)
         past_html = f'<section class="pastlist"><details><summary>지난 원두 보기 ({len(past)})</summary><ul>{items}</ul></details></section>'
     body = f"""<header class="ihero">
-  <div class="brandmark">{e(SITE['brand_en'])}</div>
-  <h1>오늘의 원두를 골라 보세요</h1>
-  <p>지도에서 색칠된 나라가 지금 내리는 원두의 산지예요.</p>
+  <img src="{{IMG}}tb_logo.webp" alt="{e(SITE['brand_en'])}" class="hlogo">
+  <p class="hbubble">오늘은 어떤 원두가 끌리세요?<br>지도에서 색칠된 나라를 눌러 골라 보세요!</p>
 </header>
 <section class="pick">
   <div class="imap">{geo.world_map(hl)}</div>
@@ -467,6 +484,7 @@ def main():
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
     (OUT / "qr").mkdir(exist_ok=True)
     shutil.copy(ROOT / "assets" / "style.css", OUT / "assets" / "style.css")
+    shutil.copytree(ROOT / "assets" / "img", OUT / "assets" / "img")
     (OUT / ".nojekyll").write_text("")
 
     (OUT / "index.html").write_text(index_page(beans), encoding="utf-8")

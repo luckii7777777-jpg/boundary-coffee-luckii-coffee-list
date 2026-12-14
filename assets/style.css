@@ -239,3 +239,57 @@ h3{font-size:21px;font-weight:800;margin-bottom:12px;letter-spacing:-.02em}
 .ncard .ico{width:78px;height:78px;background:rgba(255,255,255,.75);margin-bottom:10px}
 .ncard .ico svg{width:58px;height:58px}
 @media (max-width:640px){.note .ico{width:60px;height:60px}.note .ico svg{width:44px;height:44px}.ncard .ico{width:66px;height:66px}.ncard .ico svg{width:50px;height:50px}}
+
+/* ===== 브랜드 리프레시: 더바운더리(파랑·빨강) × 러키(초록·노랑) ===== */
+:root{--tb-blue:#3456A6;--tb-red:#C8502F;--tb-word:#A64A34;--lk-green:#4FA06A;--lk-yellow:#F6EFA9;--paper:#FFFCF5;--cream:#FFF7EA}
+body{background:#F3EEE4}
+.eyebrow,.stepno{color:var(--tb-red)}
+/* 상단 메뉴 */
+.steps-nav{background:var(--tb-blue)}
+.steps-nav a span{background:#fff;color:var(--tb-blue)}
+.steps-nav .back{color:#fff}
+.navlogo{height:26px;width:auto;margin-right:4px;background:#fff;border-radius:99px;padding:2px 6px}
+/* 첫 화면 */
+.ihero{background:radial-gradient(circle at 15% 20%,#FFE9D6 0,transparent 40%),radial-gradient(circle at 85% 80%,#E3ECFF 0,transparent 45%),var(--paper);padding:48px 24px 40px}
+.hlogo{width:min(300px,72%);height:auto;display:block;margin:0 auto}
+.hbubble{position:relative;display:inline-block;margin-top:22px;background:#fff;border:2.5px solid var(--tb-blue);border-radius:22px;padding:14px 22px;font-size:17px;font-weight:800;color:var(--tb-blue);line-height:1.5}
+.hbubble:before{content:"";position:absolute;top:-12px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom:12px solid var(--tb-blue)}
+.hbubble:after{content:"";position:absolute;top:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom:9px solid #fff}
+.ihero{text-align:center}
+.imap{border-color:#E6E9F5}
+.lg{background:#fff;border:1.5px solid #E6E9F5}
+.card{border-color:#ECE4D6}
+.more{color:var(--tb-red)}
+.cawd,.award{background:var(--tb-blue);color:#fff}
+/* 캐릭터 말풍선 안내 */
+.guide{display:flex;align-items:flex-end;gap:12px;margin:-8px 0 26px}
+.guide img{width:86px;height:auto;flex:none}
+.guide.lk img{width:70px}
+.guide .bubble{position:relative;background:#fff;border:2px solid var(--tb-blue);border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:15px;font-weight:700;color:var(--tb-blue);line-height:1.5}
+.guide.lk .bubble{border-color:var(--lk-green);color:#2F7A4A;background:#FBFADF}
+/* 이름 풀이 · 스토리 · 강조 */
+.names{background:var(--paper)}
+.nparts li{background:#fff;border:1.5px solid #EEE6D8}
+.nparts b{color:var(--tb-blue)}
+.origin-sec{background:#F4F7FF}
+.process .n,.steps .n{background:var(--tb-blue)}
+.pchar{background:#FFE6DC;color:var(--tb-red)}
+.taste-sec{background:#FFFDF0}
+.taste-sec .quote em,.summary .quote em{color:var(--tb-red);background:linear-gradient(transparent 62%,#FFE3D6 62%)}
+.tag.main{background:var(--lk-green);border-color:var(--lk-green)}
+.track i.on{background:#F08C6A}
+.bar.overall .track i.on{background:var(--tb-blue)}
+/* 콜라보 띠 */
+.collab{text-align:center;background:linear-gradient(180deg,#FFFCF5,#F6F9E8);border-top:1px solid #EEE6D8}
+.collab-chars{display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.collab-chars img:first-child{width:150px;height:auto}
+.collab-chars img:last-child{width:96px;height:auto}
+.collab-chars .x{font-size:28px;font-weight:900;color:#B9AE9E;padding-bottom:20px}
+.collab h2{font-size:24px;margin:14px 0 8px;color:var(--tb-blue)}
+.collab p{font-size:15px;color:var(--ink2)}
+/* 푸터 */
+footer{background:var(--paper);color:var(--ink2);border-top:1px solid #EEE6D8}
+.flogo{width:170px;height:auto;display:block;margin:0 auto 6px}
+@media (max-width:640px){.guide img{width:70px}.guide.lk img{width:58px}.guide .bubble{font-size:14px}.hbubble{font-size:15.5px}}
+.steps-nav .back .bt{display:inline;background:none;color:#fff;width:auto;height:auto;font-size:14px;font-weight:700}
+@media (max-width:480px){.steps-nav{gap:2px;padding:8px 10px}.steps-nav a{padding:6px 8px;font-size:13.5px}.steps-nav .back .bt{display:none}}
