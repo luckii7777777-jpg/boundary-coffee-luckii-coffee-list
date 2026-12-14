@@ -134,9 +134,7 @@ def guide(img, text, who="tb"):
 
 COLLAB = """<section class="collab">
   <div class="collab-chars"><img src="{IMG}tb_duo.webp" alt="더바운더리 캐릭터"><span class="x">×</span><img src="{IMG}lucki_cow.webp" alt="러키 캐릭터"></div>
-  <h2>The Boundary × Lucki</h2>
-  <p>더바운더리 커피로스터스와 러키가 함께 원두 이야기를 전해요.<br>
-  빨간 베레모의 더바운더리 친구들과 클로버 소 러키가 원두 고르기를 도와줄게요.</p>
+  <h2>더바운더리 커피로스터스 x 러키 필터커피 리스트</h2>
 </section>"""
 
 # ---------- 공통 틀 ----------
@@ -408,6 +406,7 @@ def index_page(beans):
         past_html = f'<section class="pastlist"><details><summary>지난 원두 보기 ({len(past)})</summary><ul>{items}</ul></details></section>'
     body = f"""<header class="ihero">
   <img src="{{IMG}}tb_logo.webp" alt="{e(SITE['brand_en'])}" class="hlogo">
+  <p class="htitle">더바운더리 커피로스터스 x 러키 필터커피 리스트</p>
   <p class="hbubble">오늘은 어떤 원두가 끌리세요?<br>지도에서 색칠된 나라를 눌러 골라 보세요!</p>
 </header>
 <section class="pick">
@@ -416,7 +415,7 @@ def index_page(beans):
   {sections}
 </section>
 {past_html}"""
-    return page(f"오늘의 원두 | {SITE['brand_en']}", f"{SITE['brand_ko']}에서 지금 내리는 원두와 산지, 향미 정보", "assets/style.css", body)
+    return page("더바운더리 커피로스터스 x 러키 필터커피 리스트", f"{SITE['brand_ko']}에서 지금 내리는 원두와 산지, 향미 정보", "assets/style.css", body)
 
 # ---------- QR ----------
 def make_qr(url, name):

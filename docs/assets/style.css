@@ -293,3 +293,5 @@ footer{background:var(--paper);color:var(--ink2);border-top:1px solid #EEE6D8}
 @media (max-width:640px){.guide img{width:70px}.guide.lk img{width:58px}.guide .bubble{font-size:14px}.hbubble{font-size:15.5px}}
 .steps-nav .back .bt{display:inline;background:none;color:#fff;width:auto;height:auto;font-size:14px;font-weight:700}
 @media (max-width:480px){.steps-nav{gap:2px;padding:8px 10px}.steps-nav a{padding:6px 8px;font-size:13.5px}.steps-nav .back .bt{display:none}}
+.htitle{margin-top:14px;font-size:18px;font-weight:900;color:var(--tb-word);letter-spacing:-.02em}
+.collab h2{font-size:21px;line-height:1.45}
