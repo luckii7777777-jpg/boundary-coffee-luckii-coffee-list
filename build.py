@@ -201,6 +201,8 @@ PROCESS_TEMPLATES = {
 }
 
 def process_info(b):
+    if b.get("hide_process"):
+        return "", [], False
     if b.get("process_steps"):
         return (b.get("process_character", ""), [(s["title"], s["body"]) for s in b["process_steps"]],
                 bool(b.get("process_generic")))
@@ -225,7 +227,7 @@ def bean_page(b):
     def cell(k, ko, en=""):
         if not ko:
             return ""
-        return f'<div class="cell"><div class="k">{k}</div><div class="v">{e(ko)}{f"<small>{e(en)}</small>" if en else ""}</div></div>'
+        return f'<div class="cell"><div class="k">{k}</div><div class="v">{e(ko)}{f"<small>{e(en)}</small>" if en and en != ko else ""}</div></div>'
 
     past = '<div class="pastbar">현재 판매가 끝난 원두입니다. 지금 내리는 원두는 목록에서 확인해 주세요.</div>' if b.get("status") == "past" else ""
     origin = " · ".join(x for x in [b.get("country_en", "").upper(), (b.get("region_en", "").split(",")[0]).upper()] if x)
@@ -237,7 +239,7 @@ def bean_page(b):
     parts = b.get("name_parts", [])
     names_html = ""
     if parts:
-        items = "".join(f'<li><b>{e(p["term"])}</b><p>{e(p["meaning"])}</p></li>' for p in parts)
+        items = "".join(f'<li><b>{e(p["term"])}</b><p>{e(p.get("meaning", ""))}</p></li>' for p in parts)
         names_html = f'<section class="names"><div class="stepno">이름 풀이</div><h2>이름에 담긴 뜻</h2><ul class="nparts">{items}</ul></section>'
     award = f'<div class="award">{e(b["award"])}</div>' if b.get("award") else ""
 

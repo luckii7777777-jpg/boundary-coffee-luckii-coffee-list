@@ -10,31 +10,74 @@
   "region_en": "Kiambu",
   "farm_ko": "이아가즈 농장",
   "farm_en": "Eaagads Estate",
-  "producer_ko": "이아가즈(코피나프)",
-  "producer_en": "Eaagads Ltd. (Kofinaf Company Limited)",
-  "variety_ko": "SL28, SL34, 루이루 11",
-  "variety_en": "SL28, SL34, Ruiru 11",
-  "process_ko": "워시드",
-  "process_en": "Washed",
+  "producer_ko": "Eaagads Ltd. (Kofinaf)",
+  "variety_ko": "SL28, SL34, Ruiru 11",
+  "process_ko": "Washed",
   "elevation": "1,600 – 1,800m",
   "harvest": "2025–26 시즌 11월 – 3월",
   "density": "0.848",
   "award": "2025–26 케냐 내셔널 테이스트 오브 하베스트 워시드 부문 1위",
-  "map": {"country": "Kenya", "points": [{"lat": -1.1, "lon": 36.97, "label": "키암부"}]},
+  "map": {
+    "country": "Kenya",
+    "points": [
+      {
+        "lat": -1.1,
+        "lon": 36.97,
+        "label": "키암부"
+      }
+    ]
+  },
   "name_parts": [
-    {"term": "케냐", "short": "", "meaning": "동아프리카의 나라예요. 밝고 선명한 산미와 과일 향의 커피로 유명해요."},
-    {"term": "이아가즈", "short": "농장 이름 (Eaagads)", "meaning": "키암부에 있는 농장 이름이에요. 협동조합 중심인 케냐에서는 드물게, 한 회사가 농장 단위로 재배부터 가공·수출까지 직접 해요."},
-    {"term": "AB", "short": "AA 다음 크기 등급", "meaning": "케냐 생두 크기 등급으로, 스크린 15~16이에요. AA보다 조금 작지만 맛이 뒤처진다는 뜻은 아니에요."},
-    {"term": "AFCA", "short": "아프리카 파인 커피 협회", "meaning": "African Fine Coffees Association. 아프리카 스페셜티 커피를 알리는 협회로, 테이스트 오브 하베스트 대회를 열어요."},
-    {"term": "내셔널 TOH 1위", "short": "케냐 국가 대회 1위", "meaning": "테이스트 오브 하베스트(Taste of Harvest)는 나라별로 그해 최고의 커피를 가리는 대회예요. 이 커피는 2025–26 케냐 대회 워시드 아라비카 부문 1위를 했어요. 수상 당시 커핑 점수는 국가 결선 86.39점, 대륙 결선 86.44점이었어요."},
-    {"term": "랏", "short": "같이 수확·가공한 묶음", "meaning": "같은 밭에서 같은 시기에 수확하고 가공한 커피 묶음을 말해요. 이 커피는 수상한 로트와 같은 로트라는 확인을 농장에서 받았어요."}
+    {
+      "term": "케냐",
+      "short": "",
+      "meaning": "동아프리카의 나라예요. 밝고 선명한 산미와 과일 향의 커피로 유명해요."
+    },
+    {
+      "term": "이아가즈",
+      "short": "농장 이름 (Eaagads)",
+      "meaning": "키암부에 있는 농장 이름이에요. 협동조합 중심인 케냐에서는 드물게, 한 회사가 농장 단위로 재배부터 가공·수출까지 직접 해요."
+    },
+    {
+      "term": "AB",
+      "short": "AA 다음 크기 등급",
+      "meaning": "케냐 생두 크기 등급으로, 스크린 15~16이에요. AA보다 조금 작지만 맛이 뒤처진다는 뜻은 아니에요."
+    },
+    {
+      "term": "AFCA",
+      "short": "아프리카 파인 커피 협회",
+      "meaning": "African Fine Coffees Association. 아프리카 스페셜티 커피를 알리는 협회로, 테이스트 오브 하베스트 대회를 열어요."
+    },
+    {
+      "term": "내셔널 TOH 1위",
+      "short": "케냐 국가 대회 1위",
+      "meaning": "테이스트 오브 하베스트(Taste of Harvest)는 나라별로 그해 최고의 커피를 가리는 대회예요. 이 커피는 2025–26 케냐 대회 워시드 아라비카 부문 1위를 했어요. 수상 당시 커핑 점수는 국가 결선 86.39점, 대륙 결선 86.44점이었어요."
+    },
+    {
+      "term": "랏",
+      "short": "같이 수확·가공한 묶음",
+      "meaning": "같은 밭에서 같은 시기에 수확하고 가공한 커피 묶음을 말해요. 이 커피는 수상한 로트와 같은 로트라는 확인을 농장에서 받았어요."
+    }
   ],
-  "notes": ["블랙베리", "블랙커런트", "블러드오렌지", "대저토마토", "감초", "꿀"],
+  "notes": [
+    "블랙베리",
+    "블랙커런트",
+    "블러드오렌지",
+    "대저토마토",
+    "감초",
+    "꿀"
+  ],
   "headline": "*블랙커런트*와 *블랙베리*의 진한 과일감,\n입안을 가득 채우는 묵직함과 *긴 여운*",
   "summary": "케냐 커피다운 진한 커런트 향에 블러드오렌지의 감귤 산미, 대저토마토의 산뜻한 감칠맛, 감초와 꿀의 단맛이 겹겹이 느껴지는 복합적인 커피예요. 맛과 향의 밀도가 높아 묵직한 풀바디로 입안을 채우고, 여운이 오래 이어져요.",
   "descriptors": [
-    {"label": "풀바디 Full Body", "main": true},
-    {"label": "긴 여운 Long Aftertaste", "main": true}
+    {
+      "label": "풀바디 Full Body",
+      "main": true
+    },
+    {
+      "label": "긴 여운 Long Aftertaste",
+      "main": true
+    }
   ],
   "farm_story": {
     "title": "이아가즈 농장",

@@ -9,28 +9,40 @@
   "country_en": "Colombia",
   "variety_ko": "카스티요",
   "variety_en": "Castillo",
-  "process_ko": "효모 공동발효 워시드",
-  "process_en": "Yeast Co-fermentation Washed",
+  "process_ko": "Yeast Co-fermentation Washed",
   "harvest": "2026년 6월",
   "packing": "2026년 8월",
-  "map": {"country": "Colombia"},
+  "map": {
+    "country": "Colombia"
+  },
   "award": "EXOTIC 등급",
   "name_parts": [
-    {"term": "로사리오", "short": "생산지 이름", "meaning": "생두사가 표기한 생산지(농장) 이름이에요."},
-    {"term": "카스티요", "short": "콜롬비아 개량 품종", "meaning": "콜롬비아 국립커피연구소(Cenicafé)가 개발해 2005년부터 보급한 품종이에요. 커피 녹병에 강해요."},
-    {"term": "워시드", "short": "가공 방식", "meaning": "과육을 벗기고 점액질을 씻어 낸 뒤 말리는 방식이에요. 이 커피는 그 과정에 효모를 넣어 함께 발효했어요."},
-    {"term": "카라멜 위스키", "short": "발효로 만든 향미 이름", "meaning": "효모 공동발효(co-fermentation)로 끌어낸 향미를 표현한 이름이에요. 카라멜과 위스키를 떠올리게 하는 향이 특징이에요."}
+    {
+      "term": "카스티요",
+      "short": "콜롬비아 개량 품종",
+      "meaning": "콜롬비아 국립커피연구소(Cenicafé)가 개발해 2005년부터 보급한 품종이에요. 커피 녹병에 강해요."
+    },
+    {
+      "term": "Yeast Co-fermentation",
+      "short": "효모를 넣어 함께 발효",
+      "meaning": "커피를 발효할 때 효모(yeast)를 함께 넣어 발효(co-fermentation)하는 방식이에요. 효모가 발효 중에 만드는 향 성분이 더해져, 같은 원두라도 일반 워시드보다 향이 진하고 개성 있게 나와요. 이 커피는 효모 발효를 거친 뒤 물로 씻어 말리는 Washed 방식으로 마무리했어요."
+    },
+    {
+      "term": "EXOTIC",
+      "short": "특별 가공 커피 분류",
+      "meaning": "생두사가 특별한 발효·가공으로 만든 커피에 붙이는 분류예요. 같은 생두사의 일반 커피는 Commercial, 소량 특별 관리 로트는 Microlot으로 따로 표기해요."
+    },
+    {
+      "term": "카라멜 위스키"
+    }
   ],
-  "notes": ["캐러멜", "위스키", "럼", "토피", "헤이즐넛"],
-  "process_character": "발효에서 오는 진하고 개성 있는 향",
-  "process_generic": true,
-  "process_steps": [
-    {"title": "수확", "body": "잘 익은 빨간 커피 체리만 골라 땁니다."},
-    {"title": "펄핑", "body": "체리의 껍질과 과육을 벗겨 씨앗을 꺼냅니다."},
-    {"title": "효모 공동발효", "body": "발효 탱크에 효모를 함께 넣어 발효합니다. 효모가 만들어 내는 향이 커피에 더해집니다."},
-    {"title": "세척", "body": "깨끗한 물로 남은 점액질을 씻어 냅니다."},
-    {"title": "건조", "body": "햇볕이나 건조대에서 천천히 말립니다."},
-    {"title": "휴지·탈곡", "body": "쉬게 한 뒤 겉껍질(파치먼트)을 벗겨 생두로 만듭니다."}
+  "notes": [
+    "캐러멜",
+    "위스키",
+    "럼",
+    "토피",
+    "헤이즐넛"
   ],
-  "sources": "생두사 상품 정보(커만사 No.202)"
+  "sources": "생두사 상품 정보(커만사 No.202)",
+  "hide_process": true
 }

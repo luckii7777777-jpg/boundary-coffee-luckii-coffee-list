@@ -8,8 +8,7 @@
   "country_en": "Ethiopia",
   "region_ko": "구지, 고구구",
   "region_en": "Gogugu, Guji",
-  "variety_ko": "에어룸",
-  "variety_en": "Ethiopian Heirloom",
+  "variety_ko": "Heirloom",
   "process_ko": "내추럴",
   "process_en": "Natural",
   "map": {
@@ -45,8 +44,7 @@
     }
   ],
   "sources": "생두사 상품 정보(P4C · 노르딕 어프로치 수입 로트)",
-  "producer_ko": "지역 소농",
-  "producer_en": "Small Holders",
+  "producer_ko": "지역 소농 (Small Holders)",
   "elevation": "1,900 – 2,200m",
   "harvest": "2025–2026 시즌 11월 – 1월",
   "notes": [

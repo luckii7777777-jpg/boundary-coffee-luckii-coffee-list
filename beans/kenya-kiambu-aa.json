@@ -2,27 +2,51 @@
   "slug": "kenya-kiambu-aa",
   "status": "on_sale",
   "added": "2026-12-14",
-  "no": "24",
-  "name_ko": "키암부 AA",
-  "name_en": "Kenya · Kiambu · AA",
+  "name_ko": "키암부 AA FAQ",
+  "name_en": "Kenya · Kiambu · AA · FAQ",
   "country_ko": "케냐",
   "country_en": "Kenya",
   "region_ko": "키암부",
   "region_en": "Kiambu County",
   "process_ko": "워시드",
   "process_en": "Washed",
-  "harvest": "2026년 4월",
-  "packing": "2026년 5월",
-  "map": {"country": "Kenya", "points": [{"lat": -1.03, "lon": 36.85, "label": "키암부"}]},
+  "map": {
+    "country": "Kenya",
+    "points": [
+      {
+        "lat": -1.03,
+        "lon": 36.85,
+        "label": "키암부"
+      }
+    ]
+  },
   "name_parts": [
-    {"term": "케냐", "short": "", "meaning": "동아프리카의 나라예요. 밝고 선명한 산미와 과일 향의 커피로 유명해요."},
-    {"term": "AA", "short": "가장 큰 콩 등급", "meaning": "케냐는 생두 크기로 등급을 나눠요. AA는 스크린 17~18(약 7.2mm 이상)로 가장 큰 콩이에요. 크기 등급이라 맛을 보증하는 표시는 아니에요."},
-    {"term": "키암부", "short": "나이로비 바로 위 산지", "meaning": "수도 나이로비 바로 북쪽의 카운티(주)예요. 붉은 화산토 고지대에 오래된 커피 농장이 많은 지역이에요."}
+    {
+      "term": "케냐",
+      "short": "",
+      "meaning": "동아프리카의 나라예요. 밝고 선명한 산미와 과일 향의 커피로 유명해요."
+    },
+    {
+      "term": "AA",
+      "short": "가장 큰 콩 등급",
+      "meaning": "케냐는 생두 크기로 등급을 나눠요. AA는 스크린 17~18(약 7.2mm 이상)로 가장 큰 콩이에요. 크기 등급이라 맛을 보증하는 표시는 아니에요."
+    },
+    {
+      "term": "키암부",
+      "short": "나이로비 바로 위 산지",
+      "meaning": "수도 나이로비 바로 북쪽의 카운티(주)예요. 붉은 화산토 고지대에 오래된 커피 농장이 많은 지역이에요."
+    },
+    {
+      "term": "FAQ",
+      "short": "품질 등급 (Fair Average Quality)",
+      "meaning": "케냐 생두는 크기 등급(AA, AB 등)과 함께 품질 등급(TOP, PLUS, FAQ)으로도 나눠요. FAQ는 Fair Average Quality의 줄임말이에요."
+    }
   ],
-  "notes": ["살구", "자몽", "사과", "호두", "캐러멜", "허브티"],
   "region_story": {
     "title": "키암부",
-    "body": ["키암부는 케냐 중부 고지대, 수도 나이로비에서 가까운 커피 산지예요. 붉은 화산토와 서늘한 밤, 따뜻한 낮이 이어지는 기후에서 커피가 자라요. 케냐 커피는 대부분 워시드 방식으로 가공해 높은 건조대에서 말려요."]
+    "body": [
+      "키암부는 케냐 중부 고지대, 수도 나이로비에서 가까운 커피 산지예요. 붉은 화산토와 서늘한 밤, 따뜻한 낮이 이어지는 기후에서 커피가 자라요. 케냐 커피는 대부분 워시드 방식으로 가공해 높은 건조대에서 말려요."
+    ]
   },
-  "sources": "생두사 상품 정보(커만사 No.24 키암부 AA 트리플픽)"
+  "sources": "생두사 자료 확인 중(뉴빈 · P4C)"
 }
