@@ -115,6 +115,16 @@ ICONS.update({
             '<g fill="#E8D3A8"><ellipse cx="44" cy="14" rx="3.5" ry="3" /><ellipse cx="52" cy="18" rx="3.5" ry="3"/><ellipse cx="38" cy="10" rx="3" ry="2.6"/></g>',
 })
 
+ICONS.update({
+    "레드베리": '<path d="M30 12c6-2 14 0 18 6" stroke="#6B4A2E" stroke-width="2" fill="none"/><path d="M30 12c-5-4-12-3-15 1 5 3 11 3 15-1z" fill="#5E9A4A"/>' + "".join(
+        f'<circle cx="{x}" cy="{y}" r="{r}" fill="#D9364A"/><circle cx="{x-r/3:.1f}" cy="{y-r/3:.1f}" r="{r/4:.1f}" fill="#fff" opacity=".45"/>'
+        for x, y, r in [(22,34,9),(38,30,9),(30,48,9),(46,46,8)]),
+    "초콜릿": '<rect x="12" y="14" width="40" height="38" rx="4" fill="#4B2C20"/>'
+              '<g fill="#5E3828"><rect x="16" y="18" width="14" height="10" rx="2"/><rect x="34" y="18" width="14" height="10" rx="2"/>'
+              '<rect x="16" y="31" width="14" height="10" rx="2"/><rect x="34" y="31" width="14" height="10" rx="2"/></g>'
+              '<path d="M12 44h40v4c0 2-2 4-4 4H16c-2 0-4-2-4-4z" fill="#3A2118"/><path d="M44 52c2 4 6 6 8 4" stroke="#4B2C20" stroke-width="3" fill="none" stroke-linecap="round"/>',
+})
+
 def icon(note):
     for key in sorted(ICONS, key=len, reverse=True):  # 긴 키워드 먼저 (허브티 → 허브, 홍차 → 홍차)
         if key in note:

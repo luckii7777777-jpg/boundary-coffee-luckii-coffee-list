@@ -8,7 +8,7 @@
   "country_en": "Kenya",
   "region_ko": "키암부",
   "region_en": "Kiambu County",
-  "process_ko": "워시드",
+  "process_ko": "Double Washed",
   "process_en": "Washed",
   "map": {
     "country": "Kenya",
@@ -38,8 +38,8 @@
     },
     {
       "term": "FAQ",
-      "short": "품질 등급 (Fair Average Quality)",
-      "meaning": "케냐 생두는 크기 등급(AA, AB 등)과 함께 품질 등급(TOP, PLUS, FAQ)으로도 나눠요. FAQ는 Fair Average Quality의 줄임말이에요."
+      "short": "Fair Average Quality · 지역 블렌딩",
+      "meaning": "Fair Average Quality의 줄임말이에요. 키암부 지역 소농들의 커피를 모아 만든 지역 블렌딩이라는 뜻이에요."
     }
   ],
   "region_story": {
@@ -48,5 +48,47 @@
       "키암부는 케냐 중부 고지대, 수도 나이로비에서 가까운 커피 산지예요. 붉은 화산토와 서늘한 밤, 따뜻한 낮이 이어지는 기후에서 커피가 자라요. 케냐 커피는 대부분 워시드 방식으로 가공해 높은 건조대에서 말려요."
     ]
   },
-  "sources": "생두사 자료 확인 중(뉴빈 · P4C)"
+  "sources": "생두사 상품 정보(뉴빈 스마트스토어)",
+  "producer_ko": "지역 생산자 조합",
+  "elevation": "1,600 – 2,000m",
+  "variety_ko": "SL28, SL34, Batian, Ruiru 11",
+  "harvest": "10월 – 11월",
+  "notes": [
+    "오렌지",
+    "자몽",
+    "레드베리",
+    "블랙커런트",
+    "다크초콜릿"
+  ],
+  "headline": "*오렌지*와 *자몽*의 선명한 산미,\n입안을 채우는 *묵직한 바디*",
+  "summary": "자몽과 오렌지처럼 톡 쏘는 시트러스 산미에 레드베리와 블랙커런트의 베리 단맛이 더해지고, 다크초콜릿 같은 쌉싸름한 여운이 남아요. 케냐 커피다운 선명한 산미와 묵직하고 탄탄한 바디를 함께 느낄 수 있는 클래식 케냐예요.",
+  "descriptors": [
+    {
+      "label": "Full Body",
+      "main": true
+    }
+  ],
+  "process_character": "두 번 발효하고 물에 담가, 깔끔한 산미와 묵직한 바디",
+  "process_steps": [
+    {
+      "title": "수확 및 선별",
+      "body": "잘 익은 붉은 체리만 골라 따고, 물탱크에 넣어 물에 뜨는 덜 익은 체리와 결점두를 먼저 걸러 내요."
+    },
+    {
+      "title": "펄핑 · 1차 발효",
+      "body": "껍질과 과육을 벗긴 뒤, 점액질이 붙은 생두를 탱크에서 12~24시간 발효해요. 이때 케냐 커피 특유의 산미가 만들어지기 시작해요."
+    },
+    {
+      "title": "1차 세척 · 2차 발효",
+      "body": "점액질을 깨끗한 물로 씻어 내고, 새 물을 채워 12~24시간 한 번 더 발효해요."
+    },
+    {
+      "title": "소킹 (Soaking)",
+      "body": "발효를 마친 생두를 깨끗한 물에 12~24시간 담가 둬요. 이 과정에서 케냐 커피 특유의 묵직한 바디와 긴 여운이 완성돼요."
+    },
+    {
+      "title": "선별 및 건조",
+      "body": "물길(Washing Channels)을 따라 흘려 무게로 등급을 나누고, 아프리칸 베드 위에서 1~2주 햇볕에 천천히 말려요."
+    }
+  ]
 }
