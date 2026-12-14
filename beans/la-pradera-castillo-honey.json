@@ -3,9 +3,8 @@
   "status": "on_sale",
   "added": "2026-12-12",
   "no": "124",
-
-  "name_ko": "핀카 라 프라데라 카스티요 허니",
-  "name_en": "Finca La Pradera · Castillo · Honey",
+  "name_ko": "라 프라데라 카스티요 허니 피치",
+  "name_en": "Finca La Pradera · Castillo · Honey · Peach",
   "country_ko": "콜롬비아",
   "country_en": "Colombia",
   "region_ko": "킨디오, 아르메니아",
@@ -25,35 +24,76 @@
   "harvest_note": "Mitaca Crop",
   "packing": "2026년 9월 1일",
   "packing_note": "12kg Packing",
-
   "map": {
     "country": "Colombia",
-    "points": [{"lat": 4.53, "lon": -75.68, "label": "킨디오, 아르메니아"}]
+    "points": [
+      {
+        "lat": 4.53,
+        "lon": -75.68,
+        "label": "킨디오, 아르메니아"
+      }
+    ]
   },
-
-  "notes": ["복숭아", "살구", "꿀", "만다린", "아몬드"],
+  "notes": [
+    "복숭아",
+    "살구",
+    "꿀",
+    "만다린",
+    "아몬드"
+  ],
   "headline": "복숭아와 살구의 *과즙감*, 꿀을 닮은 *달콤함*,\n그리고 오래 남는 *아몬드의 여운*",
   "summary": "콜롬비아 킨디오 아르메니아 지역, 핀카 라 프라데라의 카스티요 허니 커피입니다. 달콤하고 우아한 향미가 돋보이는 커피로, 복숭아와 살구를 연상시키는 과즙감 있는 향미에 꿀을 닮은 달콤함과 만다린을 떠올리게 하는 은은한 시트러스 노트가 조화를 이룹니다. 부드러운 바디감과 함께 아몬드의 고소한 여운이 오래도록 이어집니다.",
-
   "score_scale": 9,
-  "scores": {"fragrance": 6, "aroma": 6, "flavor": 6, "aftertaste": 5, "acidity": 5, "sweetness": 5, "mouthfeel": 5, "overall": 6},
-  "intensity": {"fragrance": 10, "aroma": 11, "flavor": 11},
+  "scores": {
+    "fragrance": 6,
+    "aroma": 6,
+    "flavor": 6,
+    "aftertaste": 5,
+    "acidity": 5,
+    "sweetness": 5,
+    "mouthfeel": 5,
+    "overall": 6
+  },
+  "intensity": {
+    "fragrance": 10,
+    "aroma": 11,
+    "flavor": 11
+  },
   "descriptors": [
-    {"label": "Fruity 과일향", "main": true},
-    {"label": "Berry 딸기류"},
-    {"label": "Sweet 단맛", "main": true},
-    {"label": "Vanilla 바닐라"}
+    {
+      "label": "Fruity 과일향",
+      "main": true
+    },
+    {
+      "label": "Berry 딸기류"
+    },
+    {
+      "label": "Sweet 단맛",
+      "main": true
+    },
+    {
+      "label": "Vanilla 바닐라"
+    }
   ],
-
   "roast_level": "American",
   "agtron": "75-71",
   "density": "0.640",
   "roast_note": "1차 크랙이 가장 활발한 American 단계에서 배출해 과일의 산미와 꿀 같은 단맛을 선명하게 살렸습니다.",
-
   "region_story": {
     "title": "킨디오, 아르메니아",
-    "body": ["콜롬비아 중부 안데스 산맥에 자리한 킨디오는 화산토와 높은 고도에서 오는 큰 일교차 덕분에 콜롬비아에서도 손꼽히는 커피 산지로 알려져 있습니다. 균형 잡힌 바디감, 가벼운 감귤의 산미, 복숭아 향미와 카라멜 같은 단맛을 지닌 커피가 이곳에서 생산됩니다."],
-    "crops": [{"when": "9월 – 12월", "label": "Main Crop"}, {"when": "4월 – 6월", "label": "Mitaca Crop"}],
+    "body": [
+      "콜롬비아 중부 안데스 산맥에 자리한 킨디오는 화산토와 높은 고도에서 오는 큰 일교차 덕분에 콜롬비아에서도 손꼽히는 커피 산지로 알려져 있습니다. 균형 잡힌 바디감, 가벼운 감귤의 산미, 복숭아 향미와 카라멜 같은 단맛을 지닌 커피가 이곳에서 생산됩니다."
+    ],
+    "crops": [
+      {
+        "when": "9월 – 12월",
+        "label": "Main Crop"
+      },
+      {
+        "when": "4월 – 6월",
+        "label": "Mitaca Crop"
+      }
+    ],
     "crops_note": "두 번의 수확기 덕분에 1년 내내 신선한 커피를 수출하는 지역입니다."
   },
   "farm_story": {
@@ -62,5 +102,33 @@
       "라 프라데라 농장은 킨디오주 아르메니아 지역, 해발 1,450–1,650m에 위치한 3대째 이어지는 아르실라(Arcila) 가문의 커피 농장입니다. 아들들이 아버지를 돕기 시작하면서 큰아들 카를로스는 호주에서 스페셜티 로스터들과 협업하며 다양한 생산 방향을 모색했고, 작은아들 펠리페는 콜롬비아에서 새로운 커피를 생산하며 시장이 원하는 다양한 커피를 수출할 수 있게 되었습니다.",
       "라 프라데라는 아르실라 형제가 운영하는 콜롬비아 커피 수출업체 코피넷(Cofinet)의 생산·가공 센터이기도 합니다. 코피넷은 와인 효모와 발효 과일을 활용한 과일 발효(fruit maceration) 등 다양한 발효·프로세싱을 시도하며 유럽과 아시아에서 큰 호평을 받고 있습니다."
     ]
-  }
+  },
+  "name_parts": [
+    {
+      "term": "킨디오",
+      "short": "콜롬비아 중부 커피 산지",
+      "meaning": "콜롬비아 중부 안데스 산맥에 있는 주(州)예요. 화산토와 높은 고도 덕분에 좋은 커피가 나는 곳으로 알려져 있어요."
+    },
+    {
+      "term": "라 프라데라",
+      "short": "농장 이름",
+      "meaning": "킨디오주 아르메니아 지역의 농장 이름(Finca La Pradera)이에요. 스페인어로 '초원'이라는 뜻이에요."
+    },
+    {
+      "term": "카스티요",
+      "short": "콜롬비아 개량 품종",
+      "meaning": "콜롬비아 국립커피연구소(Cenicafé)가 개발해 2005년부터 보급한 품종이에요. 커피 녹병에 강해서 콜롬비아에서 널리 재배돼요."
+    },
+    {
+      "term": "허니",
+      "short": "가공 방식",
+      "meaning": "껍질과 과육은 벗기고, 씨앗을 감싼 끈적한 점액질은 남긴 채 말리는 방식이에요. 단맛과 둥근 질감이 살아나요."
+    },
+    {
+      "term": "피치",
+      "short": "대표 향미",
+      "meaning": "생두사가 이 로트의 대표 향미를 따서 붙인 이름이에요. 복숭아 향이 두드러져요."
+    }
+  ],
+  "sources": "생두사 상품 정보(커만사 No.124)"
 }

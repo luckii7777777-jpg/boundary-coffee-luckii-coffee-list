@@ -35,6 +35,7 @@ NOTE_COLORS = {
     "자두": "#7C3550", "레몬": "#E5C534", "라임": "#9DBA3A", "자몽": "#E8705A", "사과": "#C9463D",
     "청사과": "#8DB84A", "배": "#C8B45A", "파인애플": "#E6B93A", "망고": "#F0A32E", "열대과일": "#F09A2E",
     "자스민": "#E8DFC0", "꽃": "#D99AB8", "라벤더": "#9A86C2", "홍차": "#9A4B2A", "와인": "#7A2235",
+    "호두": "#8A6342", "허브": "#7C9A5A", "토피": "#B07A3A", "럼": "#7A3E22", "위스키": "#A8692E", "무화과": "#7E4A6A",
     "시나몬": "#A0522D", "향신료": "#A0522D", "견과류": "#9A6A44", "땅콩": "#B88A57",
 }
 FALLBACK = ["#E07A55", "#D9962B", "#8E553A", "#B9732F", "#9C2F55", "#5A7D4E"]
@@ -197,7 +198,8 @@ PROCESS_TEMPLATES = {
 
 def process_info(b):
     if b.get("process_steps"):
-        return b.get("process_character", ""), [(s["title"], s["body"]) for s in b["process_steps"]], False
+        return (b.get("process_character", ""), [(s["title"], s["body"]) for s in b["process_steps"]],
+                bool(b.get("process_generic")))
     t = (b.get("process_en", "") + " " + b.get("process_ko", "")).lower()
     for key, words in (("anaerobic", ("anaerobic", "무산소")), ("honey", ("honey", "허니")),
                        ("natural", ("natural", "내추럴")), ("washed", ("washed", "워시드", "fully"))):
@@ -227,15 +229,25 @@ def bean_page(b):
     quick = "".join(f'<div><span>{k}</span><b>{e(v)}</b></div>' for k, v in
                     (("가공", b.get("process_ko")), ("품종", b.get("variety_ko")), ("로스팅", b.get("roast_level"))) if v)
 
+    # 이름 풀이
+    parts = b.get("name_parts", [])
+    names_html = ""
+    if parts:
+        items = "".join(f'<li><b>{e(p["term"])}</b><p>{e(p["meaning"])}</p></li>' for p in parts)
+        names_html = f'<section class="names"><div class="stepno">이름 풀이</div><h2>이름에 담긴 뜻</h2><ul class="nparts">{items}</ul></section>'
+    award = f'<div class="award">{e(b["award"])}</div>' if b.get("award") else ""
+
     # ① 원두
     step1 = f"""<header class="hero" id="bean" style="background:{hero_bg}">
   {f'<div class="no">No. {e(b["no"])}</div>' if b.get("no") else ''}
   <div class="origin">{e(origin)}</div>
   <h1>{e(b["name_ko"])}</h1>
   <div class="en">{e(b.get("name_en", "")).upper()}</div>
+  {award}
   <div class="notes">{note_html}</div>
   {f'<div class="quick">{quick}</div>' if quick else ''}
-</header>"""
+</header>
+{names_html}"""
 
     # ② 산지 · 농장 · 생산과정
     m = b.get("map", {})
@@ -276,6 +288,7 @@ def bean_page(b):
   <div class="grid">{farm_cells}</div>
   {region_html}{farm_html}
   {proc_html}
+  {f'<p class="caption src">정보 출처: {e(b["sources"])}</p>' if b.get("sources") else ''}
 </section>"""
 
     # ③ 향미
@@ -310,6 +323,7 @@ def bean_page(b):
   {f'<p class="quote">{headline(b["headline"])}</p>' if b.get("headline") else ''}
   {f'<div class="ncards">{note_cards}</div>' if note_cards else ''}
   {f'<p class="body">{e(b["summary"])}</p>' if b.get("summary") else ''}
+  {'' if (note_cards or b.get("summary") or inten_html or radar_html) else '<p class="pending">향미 노트는 로스팅 후 커핑을 거쳐 곧 업데이트됩니다.</p>'}
   {inten_html}
   {radar_html}
   {roast_html}
@@ -323,6 +337,10 @@ def bean_page(b):
     return page(title, desc, "../../assets/style.css", body)
 
 # ---------- 목록 페이지: ① 원두 고르기 (지도 + 카드) ----------
+def card_parts(b):
+    items = "".join(f'<li><b>{e(p["term"])}</b> {e(p["short"])}</li>' for p in b.get("name_parts", []) if p.get("short"))
+    return f'<ul class="cparts">{items}</ul>' if items else ""
+
 def card(b):
     notes = b.get("notes", [])
     cc = country_color(b)
@@ -330,8 +348,11 @@ def card(b):
     meta = " · ".join(x for x in [b.get("process_ko"), b.get("variety_ko"), b.get("roast_level")] if x)
     return (f'<a class="card" href="beans/{e(b["slug"])}/">'
             f'<div class="ctop" style="background:linear-gradient(135deg,{mix(cc,.55)},{cc})">'
-            f'<span class="corigin">{e(b.get("country_ko", ""))} · {e(b.get("region_ko", ""))}</span></div>'
-            f'<div class="cbody"><h3>{e(b["name_ko"])}</h3><p class="cmeta">{e(meta)}</p><div class="chips">{chips}</div>'
+            f'<span class="corigin">{e(" · ".join(x for x in [b.get("country_ko"), b.get("region_ko")] if x))}</span></div>'
+            f'<div class="cbody">' + (f'<span class="cawd">{e(b["award"])}</span>' if b.get("award") else "")
+            + f'<h3>{e(b["name_ko"])}</h3><p class="cmeta">{e(meta)}</p>'
+            + card_parts(b)
+            + f'<div class="chips">{chips}</div>'
             f'<span class="more">자세히 보기 →</span></div></a>')
 
 def index_page(beans):

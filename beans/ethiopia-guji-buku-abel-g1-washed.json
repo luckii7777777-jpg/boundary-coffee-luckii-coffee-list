@@ -1,0 +1,24 @@
+{
+  "slug": "ethiopia-guji-buku-abel-g1-washed",
+  "status": "on_sale",
+  "added": "2026-12-14",
+  "name_ko": "구지 부쿠 아벨 G1 워시드",
+  "name_en": "Ethiopia · Guji · Buku Abel · G1 · Washed",
+  "country_ko": "에티오피아",
+  "country_en": "Ethiopia",
+  "region_ko": "구지 함벨라, 부쿠 아벨",
+  "region_en": "Buku Abel, Hambela, Guji",
+  "variety_ko": "에어룸",
+  "variety_en": "Ethiopian Heirloom",
+  "process_ko": "워시드",
+  "process_en": "Washed",
+  "map": {"country": "Ethiopia", "points": [{"lat": 5.95, "lon": 38.5, "label": "구지 함벨라"}]},
+  "name_parts": [
+    {"term": "에티오피아", "short": "", "meaning": "커피가 처음 발견된 곳으로 알려진 나라예요. 꽃향과 과일 향이 화사한 커피가 많아요."},
+    {"term": "구지", "short": "에티오피아 남부 산지", "meaning": "에티오피아 남부 오로미아주의 구지 존(Guji Zone)이에요. 해발 2,000m 안팎의 고지대 산지예요."},
+    {"term": "부쿠 아벨", "short": "마을·가공소 이름", "meaning": "구지 함벨라 지역의 마을(케벨레) 이름이에요. 이 마을 이름을 딴 가공소에서 커피를 모아 가공해요."},
+    {"term": "G1", "short": "결점두가 가장 적은 등급", "meaning": "에티오피아는 생두 300g에 섞인 결점두 수로 등급을 매겨요. G1은 결점두가 가장 적은 최상위 등급이에요."},
+    {"term": "워시드", "short": "가공 방식", "meaning": "껍질과 과육을 벗기고 점액질을 물로 씻어 낸 뒤 말리는 방식이에요. 깔끔하고 선명한 맛이 나요."}
+  ],
+  "sources": "공개된 산지 정보(부쿠 아벨 케벨레, 함벨라, 구지). 이 로트의 생두사 자료는 아직 받지 못했어요."
+}

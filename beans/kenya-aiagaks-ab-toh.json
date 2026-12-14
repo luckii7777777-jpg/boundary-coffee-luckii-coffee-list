@@ -1,0 +1,19 @@
+{
+  "slug": "kenya-aiagaks-ab-toh",
+  "status": "on_sale",
+  "added": "2026-12-14",
+  "name_ko": "아이아각스 AB",
+  "name_en": "Kenya · AB · AFCA National Taste of Harvest 1st Lot",
+  "country_ko": "케냐",
+  "country_en": "Kenya",
+  "award": "AFCA 내셔널 테이스트 오브 하베스트 1위 랏",
+  "map": {"country": "Kenya"},
+  "name_parts": [
+    {"term": "케냐", "short": "", "meaning": "동아프리카의 나라예요. 밝고 선명한 산미와 과일 향의 커피로 유명해요."},
+    {"term": "아이아각스", "short": "생산지 이름", "meaning": "생두사가 표기한 생산지 이름이에요."},
+    {"term": "AB", "short": "AA 다음 크기 등급", "meaning": "케냐 생두 크기 등급으로, 스크린 15~16이에요. AA보다 조금 작지만 맛이 뒤처진다는 뜻은 아니에요."},
+    {"term": "AFCA", "short": "아프리카 파인 커피 협회", "meaning": "African Fine Coffees Association. 아프리카 스페셜티 커피를 알리는 협회로, 테이스트 오브 하베스트 대회를 열어요."},
+    {"term": "TOH 1위", "short": "국가 대회 1위", "meaning": "테이스트 오브 하베스트(Taste of Harvest)는 나라별로 그해 최고의 커피를 가리는 대회예요. 이 로트는 케냐 국가 대회에서 1위를 했어요."}
+  ],
+  "sources": "이 로트의 생두사 자료는 아직 받지 못했어요."
+}

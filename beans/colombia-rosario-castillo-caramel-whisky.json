@@ -1,0 +1,36 @@
+{
+  "slug": "colombia-rosario-castillo-caramel-whisky",
+  "status": "on_sale",
+  "added": "2026-12-14",
+  "no": "202",
+  "name_ko": "로사리오 카스티요 워시드 카라멜 위스키",
+  "name_en": "Colombia · Rosario · Castillo · Washed · Caramel Whisky",
+  "country_ko": "콜롬비아",
+  "country_en": "Colombia",
+  "variety_ko": "카스티요",
+  "variety_en": "Castillo",
+  "process_ko": "효모 공동발효 워시드",
+  "process_en": "Yeast Co-fermentation Washed",
+  "harvest": "2026년 6월",
+  "packing": "2026년 8월",
+  "map": {"country": "Colombia"},
+  "award": "EXOTIC 등급",
+  "name_parts": [
+    {"term": "로사리오", "short": "생산지 이름", "meaning": "생두사가 표기한 생산지(농장) 이름이에요."},
+    {"term": "카스티요", "short": "콜롬비아 개량 품종", "meaning": "콜롬비아 국립커피연구소(Cenicafé)가 개발해 2005년부터 보급한 품종이에요. 커피 녹병에 강해요."},
+    {"term": "워시드", "short": "가공 방식", "meaning": "과육을 벗기고 점액질을 씻어 낸 뒤 말리는 방식이에요. 이 커피는 그 과정에 효모를 넣어 함께 발효했어요."},
+    {"term": "카라멜 위스키", "short": "발효로 만든 향미 이름", "meaning": "효모 공동발효(co-fermentation)로 끌어낸 향미를 표현한 이름이에요. 카라멜과 위스키를 떠올리게 하는 향이 특징이에요."}
+  ],
+  "notes": ["캐러멜", "위스키", "럼", "토피", "헤이즐넛"],
+  "process_character": "발효에서 오는 진하고 개성 있는 향",
+  "process_generic": true,
+  "process_steps": [
+    {"title": "수확", "body": "잘 익은 빨간 커피 체리만 골라 땁니다."},
+    {"title": "펄핑", "body": "체리의 껍질과 과육을 벗겨 씨앗을 꺼냅니다."},
+    {"title": "효모 공동발효", "body": "발효 탱크에 효모를 함께 넣어 발효합니다. 효모가 만들어 내는 향이 커피에 더해집니다."},
+    {"title": "세척", "body": "깨끗한 물로 남은 점액질을 씻어 냅니다."},
+    {"title": "건조", "body": "햇볕이나 건조대에서 천천히 말립니다."},
+    {"title": "휴지·탈곡", "body": "쉬게 한 뒤 겉껍질(파치먼트)을 벗겨 생두로 만듭니다."}
+  ],
+  "sources": "생두사 상품 정보(커만사 No.202)"
+}
