@@ -68,6 +68,35 @@ ICONS["오렌지"] = ICONS["만다린"]
 ICONS["귤"] = ICONS["만다린"]
 ICONS["차"] = ICONS["홍차"]
 
+def _grapes(c, d):
+    pts = [(24,24),(34,24),(44,24),(29,33),(39,33),(24,42),(34,42),(44,42),(29,51),(39,51)][:9] + [(34,58)]
+    g = "".join(f'<circle cx="{x}" cy="{y}" r="6.2" fill="{c}"/><circle cx="{x-2}" cy="{y-2}" r="1.6" fill="#fff" opacity=".4"/>' for x, y in pts)
+    return ('<path d="M34 18V8" stroke="#6B4A2E" stroke-width="3" stroke-linecap="round"/>'
+            f'<path d="M35 12c5-6 13-6 17-3-4 5-11 6-17 3z" fill="{d}"/>' + g)
+
+ICONS.update({
+    "자스민": '<g fill="#FFFFFF" stroke="#E3DCC9" stroke-width="1.2">'
+              '<ellipse cx="32" cy="18" rx="6" ry="11"/><ellipse cx="32" cy="18" rx="6" ry="11" transform="rotate(72 32 30)"/>'
+              '<ellipse cx="32" cy="18" rx="6" ry="11" transform="rotate(144 32 30)"/><ellipse cx="32" cy="18" rx="6" ry="11" transform="rotate(216 32 30)"/>'
+              '<ellipse cx="32" cy="18" rx="6" ry="11" transform="rotate(288 32 30)"/></g><circle cx="32" cy="30" r="4" fill="#F2C94C"/>'
+              '<path d="M14 54c6-8 14-10 18-10-2 6-10 12-18 10z" fill="#7BA05B"/><path d="M50 56c-5-7-12-9-16-9 2 6 9 11 16 9z" fill="#6E9A54"/>',
+    "청포도": _grapes("#A9C95B", "#7BA05B"),
+    "포도": _grapes("#6B3A6E", "#7BA05B"),
+    "블루베리": '<g><circle cx="22" cy="38" r="12" fill="#4D5A9C"/><circle cx="42" cy="36" r="12" fill="#3F4B88"/><circle cx="32" cy="22" r="11" fill="#56649F"/>'
+                '<g fill="#2C3466"><path d="M19 35l3 3 3-3-3-2z"/><path d="M39 33l3 3 3-3-3-2z"/><path d="M29 19l3 3 3-3-3-2z"/></g>'
+                '<circle cx="17" cy="33" r="2.5" fill="#fff" opacity=".35"/><circle cx="27" cy="17" r="2.5" fill="#fff" opacity=".35"/></g>'
+                '<path d="M40 14c5-6 12-6 15-3-4 5-10 6-15 3z" fill="#7BA05B"/>',
+    "딸기": '<path d="M32 18c12 0 20 6 20 15 0 11-10 22-20 25-10-3-20-14-20-25 0-9 8-15 20-15z" fill="#E04452"/>'
+            '<g fill="#F7D36B"><ellipse cx="24" cy="28" rx="1.2" ry="2"/><ellipse cx="32" cy="27" rx="1.2" ry="2"/><ellipse cx="40" cy="28" rx="1.2" ry="2"/>'
+            '<ellipse cx="20" cy="37" rx="1.2" ry="2"/><ellipse cx="28" cy="36" rx="1.2" ry="2"/><ellipse cx="36" cy="36" rx="1.2" ry="2"/><ellipse cx="44" cy="37" rx="1.2" ry="2"/>'
+            '<ellipse cx="25" cy="45" rx="1.2" ry="2"/><ellipse cx="32" cy="46" rx="1.2" ry="2"/><ellipse cx="39" cy="45" rx="1.2" ry="2"/></g>'
+            '<path d="M32 20l-10-6 6 1-2-7 6 5 4-6 1 7 7-3-4 6 9 1z" fill="#5E9A4A"/>',
+    "메이플": '<path d="M24 14h14v6c8 3 12 9 12 17v14c0 4-3 7-7 7H23c-4 0-7-3-7-7V37c0-8 4-14 8-17z" fill="#EEF2F2" stroke="#C9D4D6" stroke-width="2"/>'
+              '<path d="M18 38h30v13c0 3-2 5-5 5H23c-3 0-5-2-5-5z" fill="#C46A1E"/>'
+              '<path d="M38 24c8-1 12 4 10 10" stroke="#C9D4D6" stroke-width="3" fill="none" stroke-linecap="round"/>'
+              '<rect x="22" y="9" width="18" height="6" rx="2" fill="#8A5A32"/><ellipse cx="24" cy="44" rx="2.5" ry="5" fill="#fff" opacity=".3"/>',
+})
+
 def icon(note):
     for key in sorted(ICONS, key=len, reverse=True):  # 긴 키워드 먼저 (허브티 → 허브, 홍차 → 홍차)
         if key in note:
