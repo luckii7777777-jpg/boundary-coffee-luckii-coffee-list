@@ -41,7 +41,7 @@ JSON의 `"status"`를 `"past"`로 바꾸세요. 목록에서는 내려가 "지�
   - 나라 색은 `build.py`의 `COUNTRY_COLORS`에서 자동 지정. 바꾸려면 `"color": "#hex"` 추가
   - `points`는 생산지역 위치(위도·경도)와 지도에 표시할 이름
 - `process_steps`(선택): `[{"title": "수확", "body": "…"}]` — 없으면 가공방식(워시드·내추럴·허니·무산소)에 맞는 일반 과정이 자동으로 들어가고 "일반적인 과정" 안내가 붙음. 특수 가공(코퍼먼트, 과일 발효 등)은 직접 적어야 표시됨. `process_character`로 한 줄 특징 지정
-- `notes`: 향미 노트 배열 (색은 노트 이름으로 자동 지정)
+- `notes`: 향미 노트 배열. `icons.py`에 그림이 있는 노트(복숭아·살구·꿀·만다린·아몬드·자몽·사과·호두·캐러멜·허브티·위스키·럼·토피·헤이즐넛·무화과·흑설탕·자두·홍차)는 일러스트로, 나머지는 색 동그라미로 표시
 - `headline`: 한 줄 요약. `*강조*`는 형광펜 표시, 줄바꿈은 `\n`
 - `summary`: 향미 설명 문단
 - `score_scale`(기본 9), `scores`: fragrance, aroma, flavor, aftertaste, acidity, sweetness, mouthfeel, overall

@@ -17,6 +17,7 @@ import qrcode
 import qrcode.image.svg
 
 import geo
+from icons import icon
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs"
@@ -53,6 +54,9 @@ def mix(hex_c, t):  # t: 0=원색, 1=흰색
     return f"#{f(r):02X}{f(g):02X}{f(b):02X}"
 
 def dot(n, i, size=""):
+    svg = icon(n)
+    if svg:
+        return f'<div class="ico">{svg}</div>'
     c = note_color(n, i)
     return f'<div class="dot{size}" style="background:radial-gradient(circle at 35% 35%,{mix(c,.35)},{c})"></div>'
 
