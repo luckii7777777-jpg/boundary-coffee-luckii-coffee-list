@@ -125,6 +125,12 @@ ICONS.update({
               '<path d="M12 44h40v4c0 2-2 4-4 4H16c-2 0-4-2-4-4z" fill="#3A2118"/><path d="M44 52c2 4 6 6 8 4" stroke="#4B2C20" stroke-width="3" fill="none" stroke-linecap="round"/>',
 })
 
+ICONS.update({
+    "카카오": '<path d="M32 6c12 6 18 16 18 27S43 56 32 58c-11-2-18-14-18-25S20 12 32 6z" fill="#9A5A2E"/>'
+              '<path d="M32 8c-4 14-4 34 0 49M24 12c-4 12-4 30 0 42M40 12c4 12 4 30 0 42" stroke="#7A4220" stroke-width="2" fill="none"/>'
+              '<ellipse cx="25" cy="24" rx="3" ry="6" fill="#fff" opacity=".25"/>',
+})
+
 def icon(note):
     for key in sorted(ICONS, key=len, reverse=True):  # 긴 키워드 먼저 (허브티 → 허브, 홍차 → 홍차)
         if key in note:

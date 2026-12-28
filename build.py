@@ -259,6 +259,7 @@ def bean_page(b):
 
     # ① 원두
     step1 = f"""<header class="hero" id="bean" style="background:{hero_bg}">
+  {'<div class="newb big">NEW</div>' if b.get("is_new") else ''}
   {f'<div class="no">No. {e(b["no"])}</div>' if b.get("no") else ''}
   <div class="origin">{e(origin)}</div>
   <h1>{e(b["name_ko"])}</h1>
@@ -374,7 +375,7 @@ def card(b):
     return (f'<a class="card" href="beans/{e(b["slug"])}/">'
             f'<div class="ctop" style="background:linear-gradient(135deg,{mix(cc,.55)},{cc})">'
             f'<span class="corigin">{e(" · ".join(x for x in [b.get("country_ko"), b.get("region_ko")] if x))}</span></div>'
-            f'<div class="cbody">' + (f'<span class="cawd">{e(b["award"])}</span>' if b.get("award") else "")
+            f'<div class="cbody">' + ('<span class="newb">NEW</span>' if b.get("is_new") else "") + (f'<span class="cawd">{e(b["award"])}</span>' if b.get("award") else "")
             + f'<h3>{e(b["name_ko"])}</h3><p class="cmeta">{e(meta)}</p>'
             + card_parts(b)
             + f'<div class="chips">{chips}</div>'

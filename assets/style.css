@@ -295,3 +295,6 @@ footer{background:var(--paper);color:var(--ink2);border-top:1px solid #EEE6D8}
 @media (max-width:480px){.steps-nav{gap:2px;padding:8px 10px}.steps-nav a{padding:6px 8px;font-size:13.5px}.steps-nav .back .bt{display:none}}
 .htitle{margin-top:14px;font-size:18px;font-weight:900;color:var(--tb-word);letter-spacing:-.02em}
 .collab h2{font-size:21px;line-height:1.45}
+/* NEW 표시 */
+.newb{display:inline-block;background:var(--tb-red);color:#fff;font-size:12px;font-weight:900;letter-spacing:.08em;padding:3px 10px;border-radius:99px;margin:0 6px 8px 0;vertical-align:middle}
+.newb.big{font-size:14px;padding:5px 16px;margin:0 0 14px;box-shadow:0 4px 12px rgba(200,80,47,.25)}

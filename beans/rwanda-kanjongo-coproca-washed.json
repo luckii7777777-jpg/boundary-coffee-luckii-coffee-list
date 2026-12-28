@@ -1,0 +1,49 @@
+{
+  "slug": "rwanda-kanjongo-coproca-washed",
+  "status": "on_sale",
+  "is_new": true,
+  "added": "2026-12-28",
+  "name_ko": "칸종고 코프로카 워시드",
+  "name_en": "Rwanda · Nordic Approach · Kanjongo Coproca · Fully Washed",
+  "country_ko": "르완다",
+  "country_en": "Rwanda",
+  "region_ko": "Western Province, Nyamasheke, Kanjongo",
+  "farm_ko": "Coproca 워싱스테이션",
+  "producer_ko": "지역 소농들 / Rwanda Trading Company",
+  "variety_ko": "Red Bourbon",
+  "process_ko": "Fully Washed",
+  "elevation": "1,700 – 2,100m",
+  "harvest": "2026–27 시즌 2월 – 7월",
+  "density": "0.838",
+  "map": {"country": "Rwanda", "points": [{"lat": -2.36, "lon": 29.2, "label": "냐마셰케 칸종고"}]},
+  "name_parts": [
+    {"term": "르완다", "short": "", "meaning": "동아프리카 내륙의 작은 나라예요. '천 개의 언덕'이라 불릴 만큼 고지대가 많아 커피 재배에 좋은 곳이에요."},
+    {"term": "노르딕 어프로치", "short": "생두 수입사 이름", "meaning": "이 커피를 산지에서 들여온 생두 수입사 이름(Nordic Approach)이에요."},
+    {"term": "칸종고", "short": "냐마셰케 지구의 지역 이름", "meaning": "르완다 서부 냐마셰케(Nyamasheke) 지구에 있는 지역 이름(Kanjongo)이에요."},
+    {"term": "코프로카", "short": "워싱스테이션 이름", "meaning": "칸종고에 있는 워싱스테이션 이름(Coproca)이에요. 2005년 협동조합으로 시작했고, 지금은 케냐 커피 수출업체 DORMANS와 RTC(Rwanda Trading Company)의 합작회사가 운영해요."},
+    {"term": "Fully Washed", "short": "가공 방식", "meaning": "과육을 벗기고 발효한 뒤 씻어 내고, 다시 한 번 물에 담가 두는 방식이에요. 깔끔하고 또렷한 맛이 나요."}
+  ],
+  "notes": ["블랙커런트", "블러드오렌지", "자두", "카카오", "꿀"],
+  "headline": "*블랙커런트*와 *블러드오렌지*의 복합적인 과일 향,\n*카카오*와 *꿀*처럼 농밀한 단맛",
+  "summary": "첫인상에는 시트러스, 커런트, 핵과류 같은 여러 과일 향이 복합적으로 올라오고, 뒤이어 카카오의 비터스윗함과 꿀처럼 농밀한 단맛이 입안을 채우며 오래 이어져요. 케냐와 에티오피아 커피의 장점을 잘 섞어 놓은 듯한 느낌을 주는 커피예요.",
+  "descriptors": [
+    {"label": "꽉 찬 질감", "main": true},
+    {"label": "좋은 밸런스", "main": true}
+  ],
+  "farm_story": {
+    "title": "Coproca 워싱스테이션",
+    "body": [
+      "코프로카는 르완다 서부 냐마셰케 지구 칸종고 지역의 워싱스테이션이에요. 근처 약 1,600곳의 농가에서 커피 체리를 사들여 가공해요. 농가 대부분은 해발 1,700~2,100m에서 Red Bourbon을 기르고, 체리 구매량은 2013년 204톤에서 2025년 약 960톤으로 크게 늘었어요.",
+      "워시드와 내추럴을 함께 만들고, 실험적으로 무산소 내추럴 로트도 조금씩 만들어요. 생산량 대부분은 케냐 커피와 비슷한 방식의 워시드예요."
+    ]
+  },
+  "process_character": "케냐 커피와 비슷한 방식으로, 깔끔함과 농밀한 단맛",
+  "process_steps": [
+    {"title": "선별", "body": "들어온 체리를 손으로 고르고, 물에 띄워 한 번 더 골라내요."},
+    {"title": "펄핑 · 발효", "body": "브라질산 Pinhalense 펄퍼로 과육을 벗기고, 탱크에서 약 72시간 물에 담가 발효해요."},
+    {"title": "세척 · 다시 담그기", "body": "발효를 마친 파치먼트를 수로에서 나무 도구로 저어 가며 씻고, 등급별로 나눈 뒤 다시 물에 담가 둬요(Fully Washed)."},
+    {"title": "손 선별", "body": "젖은 파치먼트를 지붕이 있고 옆이 트인 선별대에서 손으로 골라내요. 직사광선은 막고 바람은 잘 통하는 구조예요."},
+    {"title": "건조 · 휴지", "body": "아프리칸 베드에서 약 15~21일 말린 뒤 안정화 용기에서 쉬게 하고, 수분 약 12%에서 포대에 담아요."}
+  ],
+  "sources": "생두사 상품 정보(뉴빈)"
+}
